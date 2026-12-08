@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fedora Billing - ICD10 Analyzer | CDC FY2027 Claim Scrubber</title>
+  <title>Fedora Billing - ICD10 Analyzer | CDC FY2027 &amp; FY2026 Hybrid Scrubber</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +34,7 @@
     @media (min-width: 1024px) {
       .split-workspace {
         display: grid;
-        grid-template-columns: minmax(400px, 44%) minmax(0, 56%);
+        grid-template-columns: minmax(410px, 44%) minmax(0, 56%);
         gap: 1.25rem;
         align-items: start;
       }
@@ -49,7 +49,7 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800 shadow-md">
-    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-inner shrink-0">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -59,11 +59,11 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Fedora Billing - ICD10 Analyzer</h1>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              CDC FY2027 • Eff. Oct 1, 2026
+            <span id="headerCodeSetBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              CDC FY2027
             </span>
           </div>
-          <p class="text-[11px] text-slate-400">Excludes1/2, FY27 Deleted Codes, Sequencing, 7th-Char, Laterality &amp; Age/Sex Edits • 100% Client-Side</p>
+          <p class="text-[11px] text-slate-400">Hybrid Excludes1/2, DOS FY27/FY26 Lifecycle, Sequencing, 7th-Char, Laterality &amp; Age/Sex Edits • 100% Client-Side</p>
         </div>
       </div>
 
@@ -89,17 +89,33 @@
   <div id="runtimeErrorBanner" class="hidden bg-rose-600 text-white text-xs px-4 py-2 text-center font-medium"></div>
 
   <!-- MAIN CONTENT WORKSPACE -->
-  <main class="flex-1 max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-5">
+  <main class="flex-1 max-w-[1520px] w-full mx-auto px-4 sm:px-6 py-5">
 
     <!-- =================================================================== -->
     <!-- VIEW 1: SINGLE CLAIM SCRUBBER (SIDE-BY-SIDE SPLIT WORKSPACE)        -->
     <!-- =================================================================== -->
     <section id="viewSingleClaim" class="split-workspace space-y-5 lg:space-y-0">
 
-      <!-- LEFT PANEL: DIAGNOSIS INPUT, PATIENT EDITS, INLINE CONTROLS & PRESETS -->
+      <!-- LEFT PANEL: DOS CODE SET, PATIENT EDITS, INPUT & INLINE ACTIONS -->
       <div class="sticky-pane space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <!-- Top Bar: Patient Age & Sex Edits + Code Counter -->
+
+          <!-- Top Bar 1: Date-of-Service Code Set Selector -->
+          <div class="bg-slate-900 text-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+            <label for="dosCodeSetSelect" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              DOS Code Set:
+            </label>
+            <select
+              id="dosCodeSetSelect"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-semibold text-white focus:border-indigo-400 focus:outline-none cursor-pointer"
+            >
+              <option value="FY2027" selected>FY2027 (Oct 1, 2026 – Sep 30, 2027)</option>
+              <option value="FY2026">FY2026 (Oct 1, 2025 – Sep 30, 2026)</option>
+            </select>
+          </div>
+
+          <!-- Top Bar 2: Patient Age & Sex Edits + Code Counter -->
           <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-bold text-slate-700">Patient Edits:</span>
@@ -138,7 +154,7 @@
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <label for="singleCodeInput" class="text-xs font-bold text-slate-800">
-                  Diagnosis Codes <span class="font-normal text-slate-500">(Comma, space, semicolon, or newline separated)</span>
+                  Diagnosis Codes <span class="font-normal text-slate-500">(Comma, space, semicolon, or newline — unlimited)</span>
                 </label>
                 <button id="smartFormatCodesBtn" type="button" title="Insert missing decimal points and standardize uppercase formatting" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold transition cursor-pointer">
                   Auto-Format Decimals
@@ -176,7 +192,7 @@
             <!-- Interactive Per-Code Keep / Exclude Pill Bar -->
             <div id="inlineCodePillsContainer" class="hidden pt-2 border-t border-slate-100 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-slate-600">Quick Toggle Codes (Click any code to Exclude / Keep):</span>
+                <span class="text-[11px] font-bold text-slate-600">Quick Toggle Codes (Click any code pill to toggle Exclude / Keep):</span>
                 <button id="restoreAllOverridesBtn" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
                   Reset Overrides
                 </button>
@@ -216,11 +232,11 @@
             <!-- One-Click Quick Verification Presets -->
             <div class="pt-2.5 border-t border-slate-100 space-y-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Quick Verification Presets (Test CDC FY2027 Rules)
+                Quick Verification Presets (Test CDC Rules)
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-preset="E10.9, E11.65, I10, I11.9, N18.31, N18.4, F32.9, F33.1, M54.50, M54.41" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer">
-                  Multi-Chapter Excludes1 (10)
+                <button type="button" data-preset="E83.42, E87.6, E83.51, Z91.81, D50.0, G89.4, Z89.511, N40.0, G89.18, K59.01, K42.9, R26.89, E78.2, M62.81, I10, E55.9, E11.65" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer">
+                  Multi-Chapter Excludes1 (17)
                 </button>
                 <button type="button" data-preset="I42.0, M72.2, Z68.1, D69.1, Z87.890, J34.83" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
                   FY27 Deleted Codes
@@ -238,7 +254,7 @@
                   FY27 Resistant HTN + Crisis
                 </button>
                 <button type="button" data-preset="C50.911, D05.11" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
-                  FY27 Breast C50 + D05
+                  FY27 Breast: C50 + D05
                 </button>
                 <button type="button" data-preset="D64.9, D50.9, E78.5, E78.00" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
                   Anemia &amp; Lipids Specificity
@@ -249,7 +265,7 @@
                 <button type="button" data-preset="G63, E11.40" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition cursor-pointer">
                   Code First: G63 + E11.40
                 </button>
-                <button type="button" data-preset="S06.00A, S52.501, S82.001A, S82.001D" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
+                <button type="button" data-preset="S06.0, T14.90, S82.001A, S82.001D" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
                   7th-Char &amp; Placeholder X
                 </button>
                 <button type="button" data-preset="E11.65, I12.9, N18.31, E78.5" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">
@@ -261,7 +277,7 @@
         </div>
       </div>
 
-      <!-- RIGHT PANEL: STICKY LIVE VALIDATION & CONFLICT WORKSPACE -->
+      <!-- RIGHT PANEL: LIVE VALIDATION & CONFLICT RESULTS WORKSPACE -->
       <div class="min-w-0">
 
         <!-- CRISP EMPTY STATE ON LOAD -->
@@ -273,16 +289,16 @@
           </div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">Ready to Scrub Encounter</h2>
           <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mt-1.5 leading-relaxed">
-            Paste any number of ICD-10-CM diagnosis codes into the box on the left and click <strong class="text-slate-800">Scrub Claim</strong> or <strong class="text-rose-700">Excludes1 Check</strong> to audit mutually exclusive pairs, FY 2027 code updates, sequencing rules, and 7th characters.
+            Paste any number of ICD-10-CM diagnosis codes into the box on the left and click <strong class="text-slate-800">Scrub Claim</strong> or <strong class="text-rose-700">Excludes1 Check</strong> to audit mutually exclusive pairs, DOS FY27/FY26 code validity, sequencing rules, laterality, and 7th characters.
           </p>
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left max-w-xl mx-auto">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="text-[11px] font-bold text-rose-700">1. Excludes1 &amp; FY2027</div>
-              <p class="text-[11px] text-slate-600 mt-0.5">Flags mutually exclusive pairs, unspecified overlaps &amp; FY27 deleted codes.</p>
+              <div class="text-[11px] font-bold text-rose-700">1. Excludes1 &amp; DOS Edits</div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Flags mutually exclusive pairs, category inheritance &amp; FY27/FY26 validity.</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="text-[11px] font-bold text-indigo-700">2. Sequencing &amp; 7th Char</div>
-              <p class="text-[11px] text-slate-600 mt-0.5">Checks Code First etiologies, A/D/S encounter phases, laterality &amp; Age/Sex.</p>
+              <p class="text-[11px] text-slate-600 mt-0.5">Checks Code First etiologies, 'X' placeholder completion, laterality &amp; Age/Sex.</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <div class="text-[11px] font-bold text-emerald-700">3. Clean Claim Export</div>
@@ -294,7 +310,7 @@
         <!-- ACTIVE RESULTS WORKSPACE -->
         <div id="singleResultsWorkspace" class="hidden space-y-4">
 
-          <!-- 4-METRIC SUMMARY STRIP -->
+          <!-- 4-METRIC KPI STRIP -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
               <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Total Codes</div>
@@ -319,68 +335,28 @@
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Filter:</span>
             <button type="button" data-rule-filter="ALL" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-white transition cursor-pointer">All</button>
             <button type="button" data-rule-filter="EXCLUDES1" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition cursor-pointer">Excludes1</button>
+            <button type="button" data-rule-filter="EXCLUDES2" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition cursor-pointer">Excludes2</button>
             <button type="button" data-rule-filter="FY2027_DELETED" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition cursor-pointer">FY2027 / Deleted</button>
             <button type="button" data-rule-filter="AGE_SEX" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition cursor-pointer">Age / Sex</button>
             <button type="button" data-rule-filter="SEQ_7TH_LAT" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition cursor-pointer">Code First / 7th Char / Laterality</button>
             <button type="button" data-rule-filter="VALID_PRINCIPAL" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">Valid / Principal Dx</button>
           </div>
 
-          <!-- PROMINENT EXCLUDES1 CONFLICTS — CANNOT BILL TOGETHER -->
-          <div id="excludes1ConflictsContainer" class="bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
-            <div class="bg-rose-50/95 border-b border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-rose-600 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">!</span>
-                <div>
-                  <h2 class="text-xs sm:text-sm font-bold text-rose-950">Excludes1 Conflicts — Cannot Bill Together</h2>
-                  <p class="text-[11px] text-rose-700">CDC FY2027 Tabular Excludes1 edits. Choose Keep/Drop precedence or toggle Guideline I.A.12.a.</p>
-                </div>
+          <!-- DYNAMIC OVERALL CLAIM STATUS BANNER (RED / AMBER / GREEN) -->
+          <div id="overallStatusBanner" class="rounded-2xl border p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="overallStatusIcon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm"></div>
+              <div>
+                <h3 id="overallStatusTitle" class="text-xs sm:text-sm font-bold"></h3>
+                <p id="overallStatusDesc" class="text-[11px] mt-0.5"></p>
               </div>
-              <button id="bannerAutoFixAllBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shadow-sm transition cursor-pointer">
-                Auto-Exclude Conflicts
-              </button>
             </div>
-            <div id="excludes1CardsList" class="divide-y divide-slate-200"></div>
+            <button id="bannerAutoFixAllBtn" type="button" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shadow-sm transition cursor-pointer">
+              Auto-Exclude Conflicts
+            </button>
           </div>
 
-          <!-- CLINICAL & SEQUENCING EDIT CARDS -->
-          <div id="clinicalEditsContainer" class="hidden bg-white rounded-2xl border border-indigo-200 shadow-sm overflow-hidden">
-            <div class="bg-indigo-50/90 border-b border-indigo-200 px-4 py-3 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">§</span>
-                <div>
-                  <h2 class="text-xs sm:text-sm font-bold text-indigo-950">Clinical, FY2027 &amp; Sequencing Edits</h2>
-                  <p class="text-[11px] text-indigo-700">FY2027 Deleted/Expanded codes, Code First sequencing, 7th-character, Laterality, Age/Sex &amp; Principal Dx rules.</p>
-                </div>
-              </div>
-              <span id="clinicalEditsBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">0</span>
-            </div>
-            <div id="clinicalEditsCardsList" class="divide-y divide-slate-200"></div>
-          </div>
-
-          <!-- EXCLUDES2 CO-REPORTABLE NOTICES -->
-          <div id="excludes2NoticesContainer" class="hidden bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
-            <div class="bg-amber-50/90 border-b border-amber-200 px-4 py-2.5 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0">i</span>
-                <h2 class="text-xs sm:text-sm font-bold text-amber-950">Excludes2 Co-Reportable Notices (Billable Together When Documented)</h2>
-              </div>
-              <span id="excludes2BadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">0</span>
-            </div>
-            <div id="excludes2CardsList" class="divide-y divide-slate-200"></div>
-          </div>
-
-          <!-- CLEAN CLAIM BANNER -->
-          <div id="cleanClaimBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3">
-            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xs sm:text-sm font-bold text-emerald-950">Clean Claim — Zero Excludes1 or Sequencing Conflicts Detected</h3>
-              <p class="text-[11px] text-emerald-800">All active diagnosis codes pass CDC FY2027 Excludes1, deleted-code, sequencing, 7th-character, and laterality edits.</p>
-            </div>
-          </div>
-
-          <!-- COPY CLEAN BILLABLE CODE LIST BAR -->
+          <!-- CLEAN BILLABLE CODE STRING BAR -->
           <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-800">Clean Billable Code String (Ready for Claim Entry)</span>
@@ -401,7 +377,43 @@
             />
           </div>
 
-          <!-- APPROVED VS EXCLUDED SIDE-BY-SIDE CARDS -->
+          <!-- DETAILED FINDINGS: EXCLUDES1 CONFLICTS -->
+          <div id="excludes1ConflictsContainer" class="hidden bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
+            <div class="bg-rose-50/95 border-b border-rose-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-rose-600 text-white flex items-center justify-center font-bold text-xs shrink-0">!</span>
+                <h2 class="text-xs sm:text-sm font-bold text-rose-950">Excludes1 Conflicts — Cannot Bill Together</h2>
+              </div>
+              <span id="excludes1BadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">0</span>
+            </div>
+            <div id="excludes1CardsList" class="divide-y divide-slate-200"></div>
+          </div>
+
+          <!-- DETAILED FINDINGS: CLINICAL, DOS & SEQUENCING EDITS -->
+          <div id="clinicalEditsContainer" class="hidden bg-white rounded-2xl border border-indigo-200 shadow-sm overflow-hidden">
+            <div class="bg-indigo-50/90 border-b border-indigo-200 px-4 py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0">§</span>
+                <h2 class="text-xs sm:text-sm font-bold text-indigo-950">Clinical, DOS Lifecycle, Sequencing &amp; 7th-Character Edits</h2>
+              </div>
+              <span id="clinicalEditsBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">0</span>
+            </div>
+            <div id="clinicalEditsCardsList" class="divide-y divide-slate-200"></div>
+          </div>
+
+          <!-- DETAILED FINDINGS: EXCLUDES2 CO-REPORTABLE NOTICES -->
+          <div id="excludes2NoticesContainer" class="hidden bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+            <div class="bg-amber-50/90 border-b border-amber-200 px-4 py-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0">i</span>
+                <h2 class="text-xs sm:text-sm font-bold text-amber-950">Excludes2 Co-Reportable Notices (Billable Together When Documented)</h2>
+              </div>
+              <span id="excludes2BadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">0</span>
+            </div>
+            <div id="excludes2CardsList" class="divide-y divide-slate-200"></div>
+          </div>
+
+          <!-- BOTTOM TWO-COLUMN SPLIT: APPROVED BILLABLE VS EXCLUDED / DROPPED -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
               <div class="bg-emerald-50/80 border-b border-emerald-200 px-3.5 py-2.5 flex items-center justify-between">
@@ -432,7 +444,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-slate-900">Bulk Encounter &amp; Claim Batch Scrubber</h2>
-            <p class="text-xs text-slate-500">Audit hundreds of claims simultaneously. Format each line as <code class="mono-code bg-slate-100 px-1.5 py-0.5 rounded">Claim_ID | Code1, Code2, Code3</code> or upload a CSV/TSV/TXT file.</p>
+            <p class="text-xs text-slate-500">Audit hundreds of claims simultaneously using the active DOS code set (<span id="bulkDosLabel" class="font-bold text-indigo-700">FY2027</span>). Format each line as <code class="mono-code bg-slate-100 px-1.5 py-0.5 rounded">Claim_ID | Code1, Code2, Code3</code> or upload CSV/TSV/TXT.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="loadBulkSampleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer">
@@ -519,15 +531,15 @@
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">CDC FY2027 Excludes1 &amp; Excludes2 Rule Matrix</h2>
-            <p class="text-xs text-slate-500">Search built-in tabular exclusions by code, chapter, or clinical condition.</p>
+            <h2 class="text-sm font-bold text-slate-900">CDC FY2027 &amp; FY2026 Tabular Rule Matrix</h2>
+            <p class="text-xs text-slate-500">Search built-in Excludes1 and Excludes2 rules by code, chapter, or clinical condition.</p>
           </div>
           <span id="ruleMatrixCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">0 Rules</span>
         </div>
         <input
           id="ruleExplorerSearchInput"
           type="text"
-          placeholder="Filter rules (e.g., E10, I10, N18, C50, asthma, diabetes, pregnancy)..."
+          placeholder="Filter rules (e.g., E83, E10, I10, N18, C50, asthma, diabetes, pregnancy)..."
           class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 px-3 py-2 text-xs sm:text-sm"
         />
         <div id="ruleExplorerCardsList" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
@@ -543,14 +555,14 @@
 
   <!-- FOOTER -->
   <footer class="border-t border-slate-200 bg-white mt-8 py-4 px-4 sm:px-6">
-    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-      <div><strong>Fedora Billing - ICD10 Analyzer</strong> • CDC FY2027 ICD-10-CM Official Guidelines &amp; Tabular Edits (Eff. Oct 1, 2026)</div>
+    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <div><strong>Fedora Billing - ICD10 Analyzer</strong> • Hybrid CDC FY2027 &amp; FY2026 Official Guidelines &amp; Tabular Edits</div>
       <div>100% Client-Side Processing • Zero PHI Stored or Transmitted</div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- ROCK-SOLID SELF-CONTAINED CDC FY2027 VALIDATION ENGINE                -->
+  <!-- SELF-CONTAINED CDC FY2027 & FY2026 HYBRID VALIDATION ENGINE           -->
   <!-- ===================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -601,7 +613,7 @@
       }
 
       // =====================================================================
-      // 1. CLINICAL DESCRIPTION DICTIONARY, FY2027 DELETED & HEADERS
+      // 1. CLINICAL DESCRIPTION DICTIONARY, DOS FY2027/FY2026 LIFECYCLE & HEADERS
       // =====================================================================
       const CODE_DESCRIPTION_CACHE = {
         'A09': { desc: 'Infectious gastroenteritis and colitis, unspecified' },
@@ -610,8 +622,14 @@
         'B44.9': { desc: 'Aspergillosis, unspecified' },
         'C50.911': { desc: 'Malignant neoplasm of unspecified site of right female breast' },
         'C50.912': { desc: 'Malignant neoplasm of unspecified site of left female breast' },
+        'C79.2': { desc: 'Secondary malignant neoplasm of skin' },
+        'C79.51': { desc: 'Secondary malignant neoplasm of bone' },
+        'C7B.03': { desc: 'Secondary carcinoid tumors of bone' },
+        'C7B.1': { desc: 'Secondary Merkel cell carcinoma' },
         'D05.11': { desc: 'Intraductal carcinoma in situ of right breast' },
         'D05.12': { desc: 'Intraductal carcinoma in situ of left breast' },
+        'D29.1': { desc: 'Benign neoplasm of prostate' },
+        'D50.0': { desc: 'Iron deficiency anemia secondary to blood loss (chronic)' },
         'D50.9': { desc: 'Iron deficiency anemia, unspecified' },
         'D63.1': { desc: 'Anemia in chronic kidney disease' },
         'D64.9': { desc: 'Anemia, unspecified' },
@@ -631,21 +649,35 @@
         'E11.22': { desc: 'Type 2 diabetes mellitus with diabetic chronic kidney disease' },
         'E13.9': { desc: 'Other specified diabetes mellitus without complications' },
         'E21.0': { desc: 'Primary hyperparathyroidism' },
+        'E55.0': { desc: 'Rickets, active' },
+        'E55.9': { desc: 'Vitamin D deficiency, unspecified' },
         'E78.00': { desc: 'Pure hypercholesterolemia, unspecified' },
+        'E78.2': { desc: 'Mixed hyperlipidemia' },
         'E78.5': { desc: 'Hyperlipidemia, unspecified' },
+        'E83.42': { desc: 'Hypomagnesemia' },
+        'E83.51': { desc: 'Hypocalcemia' },
         'E83.52': { desc: 'Hypercalcemia' },
+        'E87.6': { desc: 'Hypokalemia' },
         'F02.80': { desc: 'Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance' },
+        'F05': { desc: 'Delirium due to known physiological condition' },
         'F10.10': { desc: 'Alcohol abuse, uncomplicated' },
         'F10.20': { desc: 'Alcohol dependence, uncomplicated' },
+        'F10.231': { desc: 'Alcohol dependence with withdrawal delirium' },
         'F10.90': { desc: 'Alcohol use, unspecified, uncomplicated' },
         'F31.9': { desc: 'Bipolar disorder, unspecified' },
         'F32.1': { desc: 'Major depressive disorder, single episode, moderate' },
         'F32.9': { desc: 'Major depressive disorder, single episode, unspecified' },
         'F33.0': { desc: 'Major depressive disorder, recurrent, mild' },
         'F33.1': { desc: 'Major depressive disorder, recurrent, moderate' },
+        'F45.8': { desc: 'Other somatoform disorders (psychogenic bruxism)' },
         'G43.909': { desc: 'Migraine, unspecified, not intractable, without status migrainosus' },
+        'G44.41': { desc: 'Drug-induced headache, not elsewhere classified, intractable' },
         'G45.9': { desc: 'Transient cerebral ischemic attack, unspecified' },
+        'G47.63': { desc: 'Sleep related bruxism' },
         'G63': { desc: 'Polyneuropathy in diseases classified elsewhere' },
+        'G89.18': { desc: 'Other acute postprocedural pain' },
+        'G89.4': { desc: 'Chronic pain syndrome' },
+        'H05.30': { desc: 'Unspecified deformity of orbit' },
         'H36': { desc: 'Retinal disorders in diseases classified elsewhere' },
         'I10': { desc: 'Essential (primary) hypertension' },
         'I11.0': { desc: 'Hypertensive heart disease with heart failure' },
@@ -659,6 +691,8 @@
         'I16.1': { desc: 'Hypertensive emergency' },
         'I1A.0': { desc: 'Resistant hypertension' },
         'I21.9': { desc: 'Acute myocardial infarction, unspecified' },
+        'I25.10': { desc: 'Atherosclerotic heart disease of native coronary artery without angina pectoris' },
+        'I25.119': { desc: 'Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris' },
         'I25.2': { desc: 'Old myocardial infarction' },
         'I32': { desc: 'Pericarditis in diseases classified elsewhere' },
         'I39': { desc: 'Endocarditis and heart valve disorders in diseases classified elsewhere' },
@@ -667,35 +701,46 @@
         'I42.81': { desc: 'Arrhythmogenic right ventricular cardiomyopathy (FY27)' },
         'I48.0': { desc: 'Paroxysmal atrial fibrillation' },
         'I48.91': { desc: 'Unspecified atrial fibrillation' },
+        'I50.22': { desc: 'Chronic systolic (congestive) heart failure' },
         'I50.9': { desc: 'Heart failure, unspecified' },
         'I63.9': { desc: 'Cerebral infarction, unspecified' },
         'J06.9': { desc: 'Acute upper respiratory infection, unspecified' },
+        'J09.X2': { desc: 'Influenza due to identified novel influenza A virus with other respiratory manifestations' },
+        'J10.1': { desc: 'Influenza due to other identified influenza virus with other respiratory manifestations' },
         'J17': { desc: 'Pneumonia in diseases classified elsewhere' },
         'J18.9': { desc: 'Pneumonia, unspecified organism' },
         'J20.9': { desc: 'Acute bronchitis, unspecified' },
         'J34.830': { desc: 'Unspecified nasal valve collapse (FY27)' },
         'J44.1': { desc: 'Chronic obstructive pulmonary disease with (acute) exacerbation' },
         'J44.9': { desc: 'Chronic obstructive pulmonary disease, unspecified' },
+        'J45.20': { desc: 'Mild intermittent asthma, uncomplicated' },
+        'J45.30': { desc: 'Mild persistent asthma, uncomplicated' },
         'J45.40': { desc: 'Moderate persistent asthma, uncomplicated' },
         'J45.909': { desc: 'Unspecified asthma, uncomplicated' },
         'J4B': { desc: 'Pulmonary mycetoma (FY27)' },
         'K21.00': { desc: 'Gastro-esophageal reflux disease with esophagitis, without bleeding' },
         'K21.9': { desc: 'Gastro-esophageal reflux disease without esophagitis' },
+        'K42.9': { desc: 'Umbilical hernia without obstruction or gangrene' },
         'K52.9': { desc: 'Noninfective gastroenteritis and colitis, unspecified' },
         'K58.0': { desc: 'Irritable bowel syndrome with diarrhea' },
         'K58.9': { desc: 'Irritable bowel syndrome without diarrhea' },
+        'K59.01': { desc: 'Slow transit constipation' },
+        'K6A.01': { desc: 'Chronic intestinal pseudo-obstruction (FY27)' },
         'M16.0': { desc: 'Bilateral primary osteoarthritis of hip' },
         'M16.11': { desc: 'Unilateral primary osteoarthritis, right hip' },
         'M16.12': { desc: 'Unilateral primary osteoarthritis, left hip' },
         'M17.0': { desc: 'Bilateral primary osteoarthritis of knee' },
         'M17.11': { desc: 'Unilateral primary osteoarthritis, right knee' },
         'M17.12': { desc: 'Unilateral primary osteoarthritis, left knee' },
+        'M51.26': { desc: 'Other intervertebral disc displacement, lumbar region' },
         'M54.41': { desc: 'Lumbago with sciatica, right side' },
         'M54.42': { desc: 'Lumbago with sciatica, left side' },
         'M54.50': { desc: 'Low back pain, unspecified' },
+        'M54.51': { desc: 'Vertebrogenic low back pain' },
         'M54.59': { desc: 'Other low back pain' },
-        'M72.21': { desc: 'Plantar fascial fibromatosis, right foot (FY27)' },
-        'M72.22': { desc: 'Plantar fascial fibromatosis, left foot (FY27)' },
+        'M62.81': { desc: 'Muscle weakness (generalized)' },
+        'M67.A01': { desc: 'Plantar fascial fibromatosis, right foot (FY27)' },
+        'M67.A02': { desc: 'Plantar fascial fibromatosis, left foot (FY27)' },
         'M80.08XA': { desc: 'Age-related osteoporosis with current pathological fracture, vertebra(e), initial encounter' },
         'M81.0': { desc: 'Age-related osteoporosis without current pathological fracture' },
         'N08': { desc: 'Glomerular disorders in diseases classified elsewhere' },
@@ -710,67 +755,104 @@
         'N18.9': { desc: 'Chronic kidney disease, unspecified' },
         'N30.00': { desc: 'Acute cystitis without hematuria' },
         'N39.0': { desc: 'Urinary tract infection, site not specified' },
+        'N40.0': { desc: 'Benign prostatic hyperplasia without lower urinary tract symptoms' },
         'N87.0': { desc: 'Mild cervical dysplasia' },
         'O09.891': { desc: 'Supervision of other high risk pregnancies, first trimester' },
         'O24.419': { desc: 'Gestational diabetes mellitus in pregnancy, unspecified control' },
         'O80': { desc: 'Encounter for full-term uncomplicated delivery' },
         'P70.2': { desc: 'Neonatal diabetes mellitus' },
+        'Q10.7': { desc: 'Congenital malformation of orbit' },
+        'QA1.792': { desc: 'Other specified genetic disorder (FY27)' },
         'R05.9': { desc: 'Cough, unspecified' },
         'R06.02': { desc: 'Shortness of breath' },
         'R07.9': { desc: 'Chest pain, unspecified' },
+        'R26.89': { desc: 'Other abnormalities of gait and mobility' },
+        'R41.0': { desc: 'Disorientation, unspecified' },
         'R50.9': { desc: 'Fever, unspecified' },
         'R51.9': { desc: 'Headache, unspecified' },
         'R60.0': { desc: 'Localized edema' },
         'R73.03': { desc: 'Prediabetes' },
+        'R79.0': { desc: 'Abnormal level of blood mineral' },
         'R87.612': { desc: 'High grade squamous intraepithelial lesion on cytologic smear of cervix (HGSIL)' },
+        'S00.01XA': { desc: 'Abrasion of scalp, initial encounter' },
         'S82.001A': { desc: 'Unspecified fracture of right patella, initial encounter for closed fracture' },
         'S82.001D': { desc: 'Unspecified fracture of right patella, subsequent encounter for closed fracture with routine healing' },
+        'T14.90XA': { desc: 'Injury, unspecified, initial encounter' },
         'Z00.00': { desc: 'Encounter for general adult medical examination without abnormal findings' },
         'Z01.419': { desc: 'Encounter for gynecological examination (general) (routine) without abnormal findings' },
         'Z12.4': { desc: 'Encounter for screening for malignant neoplasm of cervix' },
         'Z13.1': { desc: 'Encounter for screening for diabetes mellitus' },
+        'Z31.430': { desc: 'Encounter of female for testing for genetic disease carrier status for procreative management' },
         'Z34.81': { desc: 'Encounter for supervision of other normal pregnancy, first trimester' },
         'Z37.0': { desc: 'Single live birth' },
         'Z68.18': { desc: 'Body mass index [BMI] 18.0-18.9, adult (FY27)' },
-        'Z68.19': { desc: 'Body mass index [BMI] 19.0-19.9, adult (FY27)' }
+        'Z68.19': { desc: 'Body mass index [BMI] 19.0-19.9, adult (FY27)' },
+        'Z77.32': { desc: 'Contact with and (suspected) exposure to wildfire smoke (FY27)' },
+        'Z77.33': { desc: 'Contact with and (suspected) exposure to microplastics (FY27)' },
+        'Z89.511': { desc: 'Acquired absence of right leg below knee' },
+        'Z91.81': { desc: 'History of falling' }
       };
 
-      // FY 2027 Deleted Codes (Effective October 1, 2026)
+      // FY 2027 Deleted Codes (Effective October 1, 2026 — valid in FY2026, invalid in FY2027)
       const FY2027_DELETED_CODES = {
         'D69.1': { replacement: 'D69.10, D69.11, D69.12, or D69.19', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): D69.1 (Qualitative platelet defects) was deleted and replaced with specific 5th-character codes.' },
         'I42.0': { replacement: 'I42.00, I42.01, or I42.09', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): I42.0 (Dilated cardiomyopathy) was deleted and expanded to I42.00, I42.01, and I42.09.' },
         'I42.8': { replacement: 'I42.81 or I42.89', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): I42.8 (Other cardiomyopathies) was deleted and replaced with I42.81 and I42.89.' },
         'I49.8': { replacement: 'I49.81 – I49.89', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): I49.8 (Other specified cardiac arrhythmias) was deleted and expanded to specific 5th-character codes.' },
-        'M72.2': { replacement: 'M72.21 (Right), M72.22 (Left), or M72.29 (Unspecified)', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M72.2 (Plantar fascial fibromatosis) was deleted and now requires laterality specificity.' },
-        'M86.8X1': { replacement: 'M86.8X11 – M86.8X19', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X1 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X2': { replacement: 'M86.8X21 – M86.8X29', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X2 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X3': { replacement: 'M86.8X31 – M86.8X39', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X3 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X4': { replacement: 'M86.8X41 – M86.8X49', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X4 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X5': { replacement: 'M86.8X51 – M86.8X59', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X5 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X6': { replacement: 'M86.8X61 – M86.8X69', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X6 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X7': { replacement: 'M86.8X71 – M86.8X79', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X7 was deleted and expanded to laterality-specific 7th characters.' },
-        'M86.8X8': { replacement: 'M86.8X81 – M86.8X89', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M86.8X8 was deleted and expanded to laterality-specific 7th characters.' },
+        'M72.2': { replacement: 'M67.A01 (Right), M67.A02 (Left), or M67.A09 (Unspecified)', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): M72.2 (Plantar fascial fibromatosis) was deleted and relocated to M67.A01–M67.A09 with laterality specificity.' },
         'Z68.1': { replacement: 'Z68.18 (BMI 18.0-18.9) or Z68.19 (BMI 19.0-19.9)', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): Z68.1 (BMI 19 or less, adult) was deleted and split into Z68.18 and Z68.19.' },
         'Z87.890': { replacement: 'Z87.8901 – Z87.8909', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): Z87.890 (Personal history of nicotine dependence) was deleted and expanded by tobacco product type.' },
         'S23.420A': { replacement: 'S23.4201A / S23.4202A / S23.4209A', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): S23.420A was deleted and expanded to laterality-specific codes.' },
         'S23.420D': { replacement: 'S23.4201D / S23.4202D / S23.4209D', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): S23.420D was deleted and expanded to laterality-specific codes.' },
         'S23.420S': { replacement: 'S23.4201S / S23.4202S / S23.4209S', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): S23.420S was deleted and expanded to laterality-specific codes.' },
-        'T52.8X1': { replacement: 'T52.8X1A / T52.8X1D / T52.8X1S', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): T52.8X1 was deleted/expanded in FY2027.' },
-        'T52.8X2': { replacement: 'T52.8X2A / T52.8X2D / T52.8X2S', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): T52.8X2 was deleted/expanded in FY2027.' },
-        'T52.8X3': { replacement: 'T52.8X3A / T52.8X3D / T52.8X3S', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): T52.8X3 was deleted/expanded in FY2027.' },
-        'T52.8X4': { replacement: 'T52.8X4A / T52.8X4D / T52.8X4S', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): T52.8X4 was deleted/expanded in FY2027.' }
+        'T52.8X1A': { replacement: 'T52.811A / T52.821A / T52.891A', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): T52.8X1A was deleted and expanded in FY2027.' },
+        'T52.8X2A': { replacement: 'T52.812A / T52.822A / T52.892A', note: 'FY 2027 Deleted Code (Eff. Oct 1, 2026): T52.8X2A was deleted and expanded in FY2027.' }
       };
 
-      // Non-Billable Parent / Truncated Header Codes (including J34.83 which requires 6th digit J34.830-J34.839)
+      // FY 2027 Newly Added Codes (Effective Oct 1, 2026 — NOT valid for FY2026 Dates of Service)
+      const FY2027_NEW_ONLY_CODES = {
+        'Z68.18': { fy26Alt: 'Z68.1', note: 'FY 2027 New Code (Eff. Oct 1, 2026): Z68.18 is not valid for FY2026 dates of service (Oct 1, 2025 – Sep 30, 2026). Use Z68.1 for FY2026 DOS.' },
+        'Z68.19': { fy26Alt: 'Z68.1', note: 'FY 2027 New Code (Eff. Oct 1, 2026): Z68.19 is not valid for FY2026 dates of service. Use Z68.1 for FY2026 DOS.' },
+        'I42.00': { fy26Alt: 'I42.0', note: 'FY 2027 New Code (Eff. Oct 1, 2026): I42.00 is not valid for FY2026 dates of service. Use I42.0 for FY2026 DOS.' },
+        'I42.01': { fy26Alt: 'I42.0', note: 'FY 2027 New Code (Eff. Oct 1, 2026): I42.01 is not valid for FY2026 dates of service. Use I42.0 for FY2026 DOS.' },
+        'I42.81': { fy26Alt: 'I42.8', note: 'FY 2027 New Code (Eff. Oct 1, 2026): I42.81 is not valid for FY2026 dates of service. Use I42.8 for FY2026 DOS.' },
+        'D69.10': { fy26Alt: 'D69.1', note: 'FY 2027 New Code (Eff. Oct 1, 2026): D69.10 is not valid for FY2026 dates of service. Use D69.1 for FY2026 DOS.' },
+        'D69.11': { fy26Alt: 'D69.1', note: 'FY 2027 New Code (Eff. Oct 1, 2026): D69.11 is not valid for FY2026 dates of service. Use D69.1 for FY2026 DOS.' },
+        'M67.A01': { fy26Alt: 'M72.2', note: 'FY 2027 New Code (Eff. Oct 1, 2026): M67.A01 is not valid for FY2026 dates of service. Use M72.2 for FY2026 DOS.' },
+        'M67.A02': { fy26Alt: 'M72.2', note: 'FY 2027 New Code (Eff. Oct 1, 2026): M67.A02 is not valid for FY2026 dates of service. Use M72.2 for FY2026 DOS.' },
+        'J34.830': { fy26Alt: 'J34.89', note: 'FY 2027 New Code (Eff. Oct 1, 2026): J34.830 is not valid for FY2026 dates of service. Use J34.89 for FY2026 DOS.' },
+        'J4B': { fy26Alt: 'B44.1 / J98.4', note: 'FY 2027 New Code (Eff. Oct 1, 2026): J4B (Pulmonary mycetoma) is not valid for FY2026 dates of service.' },
+        'K6A.01': { fy26Alt: 'K56.69', note: 'FY 2027 New Code (Eff. Oct 1, 2026): K6A.01 is not valid for FY2026 dates of service.' },
+        'QA1.792': { fy26Alt: 'Q99.8', note: 'FY 2027 New Code (Eff. Oct 1, 2026): Chapter 17 genetic disorder code QA1.792 is not valid prior to Oct 1, 2026.' },
+        'Z77.32': { fy26Alt: 'Z77.110', note: 'FY 2027 New Code (Eff. Oct 1, 2026): Z77.32 (Exposure to wildfire smoke) is not valid prior to Oct 1, 2026.' },
+        'Z77.33': { fy26Alt: 'Z77.118', note: 'FY 2027 New Code (Eff. Oct 1, 2026): Z77.33 (Exposure to microplastics) is not valid prior to Oct 1, 2026.' }
+      };
+
+      // Non-Billable Parent / Truncated Header Codes
       const NON_BILLABLE_HEADERS = new Set([
         'J34.83', 'M54.5', 'M54.4', 'I11', 'I12', 'I13', 'I15', 'I16', 'I21', 'I25', 'I48', 'I50', 'I63',
-        'C50', 'D05', 'E08', 'E09', 'E10', 'E11', 'E13', 'E66', 'E78', 'E83',
-        'N18', 'N30', 'N39', 'N87', 'F10', 'F11', 'F12', 'F17', 'F31', 'F32', 'F33', 'F41',
-        'G40', 'G43', 'G44', 'G45', 'H25', 'H26', 'H65', 'H66',
-        'J06', 'J12', 'J18', 'J20', 'J44', 'J45', 'K21', 'K52', 'K58',
+        'C50', 'C7B', 'D05', 'D29', 'E08', 'E09', 'E10', 'E11', 'E13', 'E55', 'E66', 'E78', 'E83',
+        'N18', 'N30', 'N39', 'N40', 'N87', 'F10', 'F11', 'F12', 'F17', 'F31', 'F32', 'F33', 'F41',
+        'G40', 'G43', 'G44', 'G45', 'H05', 'H25', 'H26', 'H65', 'H66',
+        'J06', 'J09', 'J10', 'J12', 'J18', 'J20', 'J44', 'J45', 'K21', 'K52', 'K58',
         'M16', 'M17', 'M54', 'M80', 'M81', 'O09', 'O24', 'Z00', 'Z01', 'Z12', 'Z13', 'Z34', 'Z37',
-        'R05', 'R06', 'R07', 'R10', 'R50', 'R51', 'R60', 'R73', 'S52', 'S82'
+        'R05', 'R06', 'R07', 'R10', 'R41', 'R50', 'R51', 'R60', 'R73', 'R79', 'S52', 'S82'
       ]);
+
+      // Valid 3-character standalone leaf codes
+      const VALID_3CHAR_LEAF_CODES = new Set([
+        'A09', 'B20', 'E02', 'F05', 'G63', 'H36', 'I10', 'I32', 'I39', 'J17', 'J4B', 'N08', 'O80'
+      ]);
+
+      // 7th-Character Truncation & Placeholder 'X' Auto-Completion Map
+      const SEVENTH_CHAR_COMPLETION_HINTS = {
+        'S06.0': { suggested: 'S06.0X0A (Initial), S06.0X0D (Subsequent), or S06.0X0S (Sequela)', reason: 'Concussion (S06.0) requires 6th character (loss of consciousness status, e.g., 0) plus placeholder X in 5th position and 7th character A/D/S.' },
+        'S06.0X0': { suggested: 'S06.0X0A, S06.0X0D, or S06.0X0S', reason: 'Missing 7th character (A = initial, D = subsequent, S = sequela).' },
+        'T14.90': { suggested: 'T14.90XA (Initial), T14.90XD (Subsequent), or T14.90XS (Sequela)', reason: 'Unspecified injury (T14.90) requires placeholder X in the 6th position followed by 7th character A, D, or S.' },
+        'T14.91': { suggested: 'T14.91XA (Initial), T14.91XD (Subsequent), or T14.91XS (Sequela)', reason: 'Suicide attempt (T14.91) requires placeholder X in the 6th position followed by 7th character A, D, or S.' },
+        'S52.501': { suggested: 'S52.501A (Initial), S52.501D (Subsequent), or S52.501S (Sequela)', reason: 'Unspecified fracture of lower end of right radius requires a 7th character for encounter/healing phase.' },
+        'S82.001': { suggested: 'S82.001A (Initial), S82.001D (Subsequent), or S82.001S (Sequela)', reason: 'Unspecified fracture of right patella requires a 7th character for encounter/healing phase.' }
+      };
 
       // Manifestation / Code First Sequencing Map
       const MANIFESTATION_CODE_FIRST_MAP = {
@@ -808,9 +890,185 @@
       ];
 
       // =====================================================================
-      // 2. CDC FY2027 EXCLUDES1 & EXCLUDES2 KNOWLEDGE BASE
+      // 2. CDC FY2027 & FY2026 EXCLUDES1 & EXCLUDES2 KNOWLEDGE BASE
       // =====================================================================
       const CMS_TABULAR_RULES = [
+        {
+          id: 'MINERAL-VITD-EXCL1',
+          type: 'Excludes1',
+          domain: 'Endocrine & Metabolic • Category E83 Tabular Rule (Chapter 4)',
+          title: 'Disorders of Mineral Metabolism (E83.-) vs. Vitamin D Deficiency (E55.-) / Parathyroid / Mineral Deficiency',
+          sourcePatterns: ['E83.-'],
+          targetPatterns: ['E55.-', 'E20.-', 'E21.-', 'E58.-', 'E59.-', 'E60.-', 'E61.-', 'R79.0'],
+          note: 'CDC Tabular Excludes1 under Category E83: Disorders of mineral metabolism (e.g., E83.42 hypomagnesemia, E83.51 hypocalcemia) exclude vitamin D deficiency (E55.-), parathyroid disorders (E20–E21), dietary mineral deficiencies (E58–E61), and abnormal blood mineral level (R79.0). Note: E83.42 and E83.51 are separate subcategories and MAY be billed together.',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a.startsWith('E83') ? a : b; }
+        },
+        {
+          id: 'METABOLIC-BLOCK-E70-E88-EXCL1',
+          type: 'Excludes1',
+          domain: 'Endocrine & Metabolic • Block E70–E88 Rule (Chapter 4)',
+          title: 'Metabolic Disorders Block (E70–E88) vs. Congenital/Genetic Enzyme & Connective Tissue Disorders',
+          sourcePatterns: ['E70.-', 'E71.-', 'E72.-', 'E74.-', 'E75.-', 'E76.-', 'E77.-', 'E78.-', 'E79.-', 'E80.-', 'E83.-', 'E84.-', 'E85.-', 'E86.-', 'E87.-', 'E88.-'],
+          targetPatterns: ['D55.-', 'E25.0', 'E29.1', 'E34.5-', 'Q79.6-', 'Q87.4-'],
+          note: 'CDC Block-Level Excludes1 under E70–E88: Metabolic disorders block excludes hemolytic anemias due to enzyme disorders (D55.-), congenital adrenal hyperplasia (E25.0), androgen insensitivity (E34.5-), Ehlers-Danlos (Q79.6-), and Marfan syndrome (Q87.4-).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return /^E(7[0-9]|8[0-8])/.test(a) ? a : b; }
+        },
+        {
+          id: 'NEO-SEC-SKIN-MERKEL-EXCL1',
+          type: 'Excludes1',
+          domain: 'Neoplasms • Secondary Malignancy Specificity (Chapter 2)',
+          title: 'Secondary Malignant Neoplasm of Skin (C79.2) vs. Secondary Merkel Cell Carcinoma (C7B.1)',
+          sourcePatterns: ['C79.2'],
+          targetPatterns: ['C7B.1'],
+          note: 'CDC Tabular Excludes1 under C79.2: Secondary Merkel cell carcinoma (C7B.1) is coded separately and excludes general secondary skin malignancy (C79.2).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'C7B.1' ? a : b; }
+        },
+        {
+          id: 'NEO-SEC-BONE-CARCINOID-EXCL1',
+          type: 'Excludes1',
+          domain: 'Neoplasms • Secondary Malignancy Specificity (Chapter 2)',
+          title: 'Secondary Malignant Neoplasm of Bone (C79.51) vs. Secondary Carcinoid Tumors of Bone (C7B.03)',
+          sourcePatterns: ['C79.51'],
+          targetPatterns: ['C7B.03'],
+          note: 'CDC Tabular Excludes1 under C79.51: Secondary carcinoid tumors of bone (C7B.03) supersede general secondary bone neoplasm (C79.51).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'C7B.03' ? a : b; }
+        },
+        {
+          id: 'PROSTATE-BENIGN-BPH-EXCL1',
+          type: 'Excludes1',
+          domain: 'Neoplasms & Genitourinary (Chapters 2 & 14)',
+          title: 'Benign Neoplasm of Prostate (D29.1) vs. Benign Prostatic Hyperplasia / Enlarged Prostate (N40.-)',
+          sourcePatterns: ['D29.1'],
+          targetPatterns: ['N40.-'],
+          note: 'CDC Tabular Excludes1 under D29.1: Benign prostatic hyperplasia (N40.-) is excluded from benign neoplasm of prostate (D29.1).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return b.startsWith('N40') ? b : a; }
+        },
+        {
+          id: 'TB-INTRATHORACIC-CONGENITAL-EXCL1',
+          type: 'Excludes1',
+          domain: 'Infectious & Perinatal (Chapters 1 & 16)',
+          title: 'Respiratory Tuberculosis (A15.4 / A15.7) vs. Congenital Tuberculosis (P37.0)',
+          sourcePatterns: ['A15.4', 'A15.7'],
+          targetPatterns: ['P37.0'],
+          note: 'CDC Tabular Excludes1 under A15: Acquired intrathoracic/primary respiratory tuberculosis excludes congenital tuberculosis (P37.0).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'P37.0' ? b : a; }
+        },
+        {
+          id: 'DELIRIUM-DISORIENTATION-EXCL1',
+          type: 'Excludes1',
+          domain: 'Behavioral Health & Symptoms (Chapters 5 & 18)',
+          title: 'Delirium Due to Known Physiological Condition (F05) vs. Unspecified Disorientation (R41.0)',
+          sourcePatterns: ['F05'],
+          targetPatterns: ['R41.0'],
+          note: 'CDC Tabular Excludes1 under F05: Disorientation (R41.0) is an inherent component of delirium (F05) and cannot be billed separately.',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'F05' ? a : b; }
+        },
+        {
+          id: 'DELIRIUM-ALCOHOL-EXCL2',
+          type: 'Excludes2',
+          domain: 'Behavioral Health • Substance Withdrawal (Chapter 5)',
+          title: 'Delirium (F05) & Alcohol Withdrawal Delirium (F10.231)',
+          sourcePatterns: ['F05'],
+          targetPatterns: ['F10.231', 'F10.131', 'F10.931'],
+          note: 'CDC Tabular Excludes2 under F05: Delirium associated with alcohol withdrawal (F10.231) is excluded from F05 and MAY be coded together when both physiological and alcohol-withdrawal delirium are documented.',
+          allowUnrelatedException: true,
+          preferredSelector: function (a) { return a; }
+        },
+        {
+          id: 'BRUXISM-PSYCH-SLEEP-EXCL1',
+          type: 'Excludes1',
+          domain: 'Behavioral Health & Sleep Disorders (Chapters 5 & 6)',
+          title: 'Psychogenic Bruxism (F45.8) vs. Sleep-Related Bruxism (G47.63)',
+          sourcePatterns: ['F45.8'],
+          targetPatterns: ['G47.63'],
+          note: 'CDC Tabular Excludes1 under F45.8 / G47.63: Sleep-related bruxism (G47.63) and somatoform/psychogenic bruxism (F45.8) are mutually exclusive unless clinically unrelated.',
+          allowUnrelatedException: true,
+          preferredSelector: function (a, b) { return a === 'G47.63' ? a : b; }
+        },
+        {
+          id: 'DRUG-HEADACHE-UNSPEC-EXCL1',
+          type: 'Excludes1',
+          domain: 'Nervous System & Symptoms (Chapters 6 & 18)',
+          title: 'Drug-Induced Headache (G44.41 / G44.40) vs. Unspecified Headache (R51.9 / R51.0)',
+          sourcePatterns: ['G44.41', 'G44.40'],
+          targetPatterns: ['R51.9', 'R51.0'],
+          note: 'CDC Tabular Excludes1 under G44.4: Specific drug-induced headache supersedes unspecified headache (R51.-).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a.startsWith('G44') ? a : b; }
+        },
+        {
+          id: 'HF-UNSPEC-SPECIFIC-EXCL1',
+          type: 'Excludes1',
+          domain: 'Circulatory & Heart Failure (Chapter 9)',
+          title: 'Unspecified Heart Failure (I50.9) vs. Specific Systolic/Diastolic Heart Failure (I50.2–I50.4)',
+          sourcePatterns: ['I50.9'],
+          targetPatterns: ['I50.2-', 'I50.3-', 'I50.4-', 'I50.8-'],
+          note: 'CDC Guideline I.B.5: Do not bill unspecified heart failure (I50.9) alongside specified systolic, diastolic, or combined heart failure.',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'I50.9' ? b : a; }
+        },
+        {
+          id: 'AFIB-UNSPEC-SPECIFIC-EXCL1',
+          type: 'Excludes1',
+          domain: 'Circulatory & Arrhythmias (Chapter 9)',
+          title: 'Unspecified Atrial Fibrillation (I48.91) vs. Paroxysmal/Persistent/Chronic AFib (I48.0–I48.2-)',
+          sourcePatterns: ['I48.91'],
+          targetPatterns: ['I48.0', 'I48.1-', 'I48.2-'],
+          note: 'CDC Guideline I.B.5: Specified atrial fibrillation (paroxysmal, persistent, or chronic) supersedes unspecified AFib (I48.91).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'I48.91' ? b : a; }
+        },
+        {
+          id: 'CAD-ANGINA-EXCL1',
+          type: 'Excludes1',
+          domain: 'Circulatory & Coronary Artery Disease (Chapter 9)',
+          title: 'Native CAD without Angina (I25.10) vs. Native CAD with Angina (I25.11-)',
+          sourcePatterns: ['I25.10'],
+          targetPatterns: ['I25.11-'],
+          note: 'CDC Tabular Excludes1: Native coronary artery disease without angina (I25.10) cannot be billed with native CAD with angina pectoris (I25.11-).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'I25.10' ? b : a; }
+        },
+        {
+          id: 'FLU-NOVEL-SEASONAL-EXCL1',
+          type: 'Excludes1',
+          domain: 'Respiratory & Influenza (Chapter 10)',
+          title: 'Novel Influenza A (J09.-) vs. Other Identified Influenza Virus (J10.-)',
+          sourcePatterns: ['J09.-'],
+          targetPatterns: ['J10.-'],
+          note: 'CDC Tabular Excludes1 under J09 / J10: Novel influenza A virus codes (J09.-) exclude seasonal/other identified influenza virus codes (J10.-).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a.startsWith('J09') ? a : b; }
+        },
+        {
+          id: 'ORBIT-DEFORMITY-CONG-EXCL1',
+          type: 'Excludes1',
+          domain: 'Eye & Adnexa vs. Congenital Malformations (Chapters 7 & 17)',
+          title: 'Acquired Deformity of Orbit (H05.30) vs. Congenital Malformation of Orbit (Q10.7)',
+          sourcePatterns: ['H05.30', 'H05.3-'],
+          targetPatterns: ['Q10.7'],
+          note: 'CDC Tabular Excludes1 under H05.3: Acquired deformity of orbit excludes congenital malformation of orbit (Q10.7).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a === 'Q10.7' ? a : b; }
+        },
+        {
+          id: 'PREG-GENETIC-SCREEN-EXCL1',
+          type: 'Excludes1',
+          domain: 'Preventive & Reproductive Encounters (Chapter 21)',
+          title: 'Supervision of Normal Pregnancy (Z34.-) vs. Procreative Genetic Carrier Testing (Z31.430)',
+          sourcePatterns: ['Z34.-'],
+          targetPatterns: ['Z31.430', 'Z31.438'],
+          note: 'CDC Tabular Excludes1 under Z34: Routine supervision of normal pregnancy excludes pre-conception procreative management genetic carrier testing (Z31.43-).',
+          allowUnrelatedException: false,
+          preferredSelector: function (a, b) { return a.startsWith('Z34') ? a : b; }
+        },
         {
           id: 'FY27-BREAST-NEO-EXCL2',
           type: 'Excludes2',
@@ -841,6 +1099,17 @@
           sourcePatterns: ['J4B'],
           targetPatterns: ['B44.-'],
           note: 'CDC FY2027 Tabular Update: Pulmonary mycetoma (J4B) carries an Excludes2 note with aspergillosis (B44.-); both may be coded together when documented.',
+          allowUnrelatedException: true,
+          preferredSelector: function (a) { return a; }
+        },
+        {
+          id: 'LUMBAR-DISC-LBP-EXCL2',
+          type: 'Excludes2',
+          domain: 'Musculoskeletal & Spine (Chapter 13)',
+          title: 'Low Back Pain (M54.50) & Lumbar Intervertebral Disc Displacement (M51.26)',
+          sourcePatterns: ['M54.50', 'M54.59'],
+          targetPatterns: ['M51.26', 'M51.27'],
+          note: 'CDC Tabular Excludes2 under M54.5: Intervertebral disc disorders (M51.-) carry an Excludes2 note; both may be reported if separately documented.',
           allowUnrelatedException: true,
           preferredSelector: function (a) { return a; }
         },
@@ -1236,7 +1505,7 @@
       ];
 
       // =====================================================================
-      // 3. PARSING, PATTERN MATCHING & 5-TIER VALIDATION ENGINE
+      // 3. PARSING, PATTERN MATCHING & HYBRID VALIDATION ENGINE
       // =====================================================================
       function normalizeCode(raw) {
         let cleaned = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9.]/g, '');
@@ -1298,16 +1567,24 @@
       }
 
       function getTabularLookupUrl(code) {
-        return 'https://www.icd10data.com/ICD10CM/Codes?s=' + encodeURIComponent(code);
+        return 'https://www.icd10data.com/Convert/' + encodeURIComponent(code);
       }
 
-      function analyzeCodeArray(codes, unrelatedSet, demographics) {
+      function isCodeInvalidForDos(code, dosCodeSet) {
+        if (dosCodeSet === 'FY2027' && FY2027_DELETED_CODES[code]) return true;
+        if (dosCodeSet === 'FY2026' && FY2027_NEW_ONLY_CODES[code]) return true;
+        if (NON_BILLABLE_HEADERS.has(code)) return true;
+        return false;
+      }
+
+      function analyzeCodeArray(codes, unrelatedSet, demographics, dosCodeSet) {
         const uniqueCodes = Array.from(new Set(codes));
         const conflicts = [];
         const excludes2Notices = [];
         const clinicalEdits = [];
         const seenPairKeys = new Set();
         const demo = demographics || { age: null, sex: 'U' };
+        const activeDos = dosCodeSet || 'FY2027';
 
         // Principal / First-Listed Diagnosis Validation
         if (uniqueCodes.length > 0) {
@@ -1339,19 +1616,29 @@
           }
         }
 
-        // Single-Code Edits (FY2027 Deleted, Non-Billable Headers, Code First, 7th-Character / Placeholder X, Age & Sex)
+        // Single-Code Edits (DOS FY2027/FY2026 Lifecycle, Non-Billable Headers, Code First, 7th-Char / Placeholder X, Age & Sex)
         uniqueCodes.forEach(function (code, idx) {
-          if (FY2027_DELETED_CODES[code]) {
+          if (activeDos === 'FY2027' && FY2027_DELETED_CODES[code]) {
             const delInfo = FY2027_DELETED_CODES[code];
             clinicalEdits.push({
               id: 'FY27-DEL-' + code,
               category: 'FY2027_DELETED',
-              badge: 'FY2027 Deleted Code (Oct 1, 2026)',
+              badge: 'FY2027 Deleted Code (Eff. Oct 1, 2026)',
               title: code + ' Deleted in FY 2027 — Replace with ' + delInfo.replacement,
               codes: [code],
               note: delInfo.note
             });
-          } else if (NON_BILLABLE_HEADERS.has(code) || (code.length === 3 && code !== 'A09' && code !== 'G63' && code !== 'N08' && code !== 'H36' && code !== 'I32' && code !== 'I39' && code !== 'J17' && code !== 'J4B' && code !== 'I10' && code !== 'O80' && code !== 'E02')) {
+          } else if (activeDos === 'FY2026' && FY2027_NEW_ONLY_CODES[code]) {
+            const newInfo = FY2027_NEW_ONLY_CODES[code];
+            clinicalEdits.push({
+              id: 'FY26-NOT-EFF-' + code,
+              category: 'FY2027_DELETED',
+              badge: 'FY2026 DOS Edit • Not Yet Effective',
+              title: code + ' Not Valid Prior to Oct 1, 2026 — Use ' + newInfo.fy26Alt + ' for FY2026 DOS',
+              codes: [code],
+              note: newInfo.note
+            });
+          } else if (NON_BILLABLE_HEADERS.has(code) || (code.length === 3 && !VALID_3CHAR_LEAF_CODES.has(code))) {
             clinicalEdits.push({
               id: 'HDR-' + code,
               category: 'VALID_PRINCIPAL',
@@ -1382,20 +1669,29 @@
             }
           }
 
-          // 7th-Character Encounter & Placeholder X Check (S00-T88, M80, M84.4-M84.6)
-          if (/^(S[0-9]{2}|T[0-7][0-9]|T8[0-8]|M80|M84\.[456])/.test(code) && !FY2027_DELETED_CODES[code]) {
-            if (code.length < 8) {
-              const lastChar = code[code.length - 1];
-              const hasEncounterLetter = ['A', 'D', 'S'].includes(lastChar);
+          // 7th-Character Encounter & Placeholder 'X' Auto-Completion Check
+          // Avoid false-flagging valid 6-char codes ending in A/D/S like S00.01A or T14.90A; flag truncated 4/5/6-char injury roots missing 7th char or known placeholder gaps
+          if (SEVENTH_CHAR_COMPLETION_HINTS[code]) {
+            const hint = SEVENTH_CHAR_COMPLETION_HINTS[code];
+            clinicalEdits.push({
+              id: '7TH-HINT-' + code,
+              category: 'SEQ_7TH_LAT',
+              badge: '7th Character & Placeholder X Auto-Completion',
+              title: code + ' Incomplete — Suggested: ' + hint.suggested,
+              codes: [code],
+              note: hint.reason
+            });
+          } else if (/^(S[0-9]{2}|T[0-7][0-9]|T8[0-8]|M80|M84\.[456])/.test(code) && !FY2027_DELETED_CODES[code]) {
+            const lastChar = code[code.length - 1];
+            const hasEncounterLetter = ['A', 'D', 'S'].includes(lastChar);
+            if (!hasEncounterLetter && code.length >= 4 && code.length < 8) {
               clinicalEdits.push({
                 id: '7TH-MISS-' + code,
                 category: 'SEQ_7TH_LAT',
-                badge: '7th Character / Placeholder X',
-                title: hasEncounterLetter
-                  ? 'Missing Placeholder \'X\' Padding Before 7th Character on ' + code
-                  : 'Missing Required 7th Character (A, D, or S) on ' + code,
+                badge: 'Missing 7th Character (A / D / S)',
+                title: code + ' Missing Required 7th Character (A, D, or S)',
                 codes: [code],
-                note: 'Category ' + code.slice(0, 3) + ' requires 7 characters (8 total with decimal) ending in A (initial), D (subsequent), or S (sequela), padded with placeholder \'X\' where 5th/6th characters are empty (e.g., S06.0X0A).'
+                note: 'Category ' + code.slice(0, 3) + ' requires an encounter phase 7th character ending in A (initial), D (subsequent), or S (sequela), padded with placeholder \'X\' where 5th/6th characters are empty.'
               });
             }
           }
@@ -1480,7 +1776,7 @@
           }
         }
 
-        // Pairwise Evaluation (Tier 1 Tabular Rules, Tier 2 Same-Category Specificity, Tier 5 7th-Char Conflicts)
+        // Pairwise Evaluation
         for (let i = 0; i < uniqueCodes.length; i++) {
           for (let j = i + 1; j < uniqueCodes.length; j++) {
             const codeA = uniqueCodes[i];
@@ -1518,7 +1814,7 @@
                 const dropCode = keepCode === codeA ? codeB : codeA;
                 conflicts.push({
                   pairKey: pairKey,
-                  tier: 'Tier 1 • CDC FY2027 Tabular Excludes1',
+                  tier: 'Tier 1 • CDC ' + activeDos + ' Tabular Excludes1',
                   domain: matchedRule.domain,
                   title: matchedRule.title,
                   codeA: codeA,
@@ -1591,6 +1887,7 @@
       // 4. APPLICATION STATE & NON-BLOCKING NIH NLM API ENRICHMENT
       // =====================================================================
       const appState = {
+        dosCodeSet: 'FY2027',
         parsedCodes: [],
         manualOverrides: {},
         unrelatedExceptions: new Set(),
@@ -1639,7 +1936,7 @@
         });
 
         appState.parsedCodes.forEach(function (code) {
-          if (FY2027_DELETED_CODES[code] || NON_BILLABLE_HEADERS.has(code)) {
+          if (isCodeInvalidForDos(code, appState.dosCodeSet)) {
             map[code] = 'exclude';
           }
         });
@@ -1713,15 +2010,57 @@
         setTxt('kpiExcludes1Count', activeConflicts.length);
         setTxt('kpiClinicalAlertsCount', appState.lastClinicalEdits.length);
         setTxt('kpiApprovedCount', approvedCodes.length);
+        setTxt('excludes1BadgeCount', appState.lastConflicts.length);
         setTxt('approvedBadgeCount', approvedCodes.length);
         setTxt('excludedBadgeCount', excludedCodes.length);
         setTxt('clinicalEditsBadgeCount', appState.lastClinicalEdits.length);
         setTxt('excludes2BadgeCount', appState.lastExcludes2.length);
 
+        // Overall Status Banner (Red = Excludes1/Critical Edits, Amber = Excludes2 Notices only, Green = Clean)
+        const bannerEl = document.getElementById('overallStatusBanner');
+        const iconEl = document.getElementById('overallStatusIcon');
+        const titleEl = document.getElementById('overallStatusTitle');
+        const descEl = document.getElementById('overallStatusDesc');
+        const fixBtn = document.getElementById('bannerAutoFixAllBtn');
+
+        if (bannerEl && iconEl && titleEl && descEl) {
+          if (activeConflicts.length > 0 || appState.lastClinicalEdits.length > 0) {
+            bannerEl.className = 'rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 flex flex-wrap items-center justify-between gap-3';
+            iconEl.className = 'w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-sm';
+            iconEl.textContent = '!';
+            titleEl.className = 'text-xs sm:text-sm font-bold text-rose-950';
+            titleEl.textContent = 'Action Required — ' + activeConflicts.length + ' Excludes1 Conflict(s) & ' + appState.lastClinicalEdits.length + ' Clinical/DOS Edit(s) Detected (' + appState.dosCodeSet + ')';
+            descEl.className = 'text-[11px] text-rose-800 mt-0.5';
+            descEl.textContent = 'Review recommended Keep vs. Drop precedence below or copy the auto-scrubbed billable string.';
+            if (fixBtn) {
+              if (activeConflicts.length > 0) fixBtn.classList.remove('hidden');
+              else fixBtn.classList.add('hidden');
+            }
+          } else if (appState.lastExcludes2.length > 0) {
+            bannerEl.className = 'rounded-2xl border border-amber-200 bg-amber-50/90 p-3.5 flex flex-wrap items-center justify-between gap-3';
+            iconEl.className = 'w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-sm';
+            iconEl.textContent = 'i';
+            titleEl.className = 'text-xs sm:text-sm font-bold text-amber-950';
+            titleEl.textContent = 'Billable with Documentation — ' + appState.lastExcludes2.length + ' Excludes2 Co-Reportable Notice(s) (' + appState.dosCodeSet + ')';
+            descEl.className = 'text-[11px] text-amber-800 mt-0.5';
+            descEl.textContent = 'Zero Excludes1 conflicts detected. Excludes2 pairs may be billed together when both conditions are documented.';
+            if (fixBtn) fixBtn.classList.add('hidden');
+          } else {
+            bannerEl.className = 'rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3.5 flex flex-wrap items-center justify-between gap-3';
+            iconEl.className = 'w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm';
+            iconEl.textContent = '✓';
+            titleEl.className = 'text-xs sm:text-sm font-bold text-emerald-950';
+            titleEl.textContent = 'Clean Claim — Zero Excludes1 or Sequencing Conflicts Detected (' + appState.dosCodeSet + ')';
+            descEl.className = 'text-[11px] text-emerald-800 mt-0.5';
+            descEl.textContent = 'All active diagnosis codes pass CDC ' + appState.dosCodeSet + ' Excludes1, lifecycle, sequencing, 7th-character, and laterality edits.';
+            if (fixBtn) fixBtn.classList.add('hidden');
+          }
+        }
+
         const rf = appState.activeRuleFilter || 'ALL';
         const showExcl1 = rf === 'ALL' || rf === 'EXCLUDES1';
+        const showExcl2 = rf === 'ALL' || rf === 'EXCLUDES2';
         const showClin = rf === 'ALL' || ['FY2027_DELETED', 'AGE_SEX', 'SEQ_7TH_LAT', 'VALID_PRINCIPAL'].includes(rf);
-        const showExcl2 = rf === 'ALL';
 
         // Render Excludes1 Conflicts
         const conflictsContainer = document.getElementById('excludes1ConflictsContainer');
@@ -1734,6 +2073,9 @@
             conflictsList.innerHTML = appState.lastConflicts.map(function (conf) {
               const infoA = CODE_DESCRIPTION_CACHE[conf.codeA] || { desc: 'ICD-10-CM Diagnosis Code' };
               const infoB = CODE_DESCRIPTION_CACHE[conf.codeB] || { desc: 'ICD-10-CM Diagnosis Code' };
+              const recTagA = conf.keepCode === conf.codeA ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">REC KEEP</span>' : '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[9px] font-bold">REC DROP</span>';
+              const recTagB = conf.keepCode === conf.codeB ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold">REC KEEP</span>' : '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[9px] font-bold">REC DROP</span>';
+
               return '<div class="p-3.5 sm:p-4 bg-white space-y-2.5">' +
                 '<div class="flex flex-wrap items-center justify-between gap-2">' +
                   '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-rose-100 text-rose-800">' + escapeHtml(conf.tier) + '</span>' +
@@ -1745,6 +2087,7 @@
                     '<div class="flex items-center justify-between gap-2">' +
                       '<div class="flex items-center gap-1.5">' +
                         '<span class="mono-code text-xs font-extrabold text-slate-900">' + escapeHtml(conf.codeA) + '</span>' +
+                        recTagA +
                         '<a href="' + getTabularLookupUrl(conf.codeA) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-indigo-600 hover:underline">Tabular↗</a>' +
                       '</div>' +
                       '<button type="button" data-keep-pair="' + escapeHtml(conf.codeA) + '|' + escapeHtml(conf.codeB) + '" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 cursor-pointer">Keep ' + escapeHtml(conf.codeA) + '</button>' +
@@ -1755,6 +2098,7 @@
                     '<div class="flex items-center justify-between gap-2">' +
                       '<div class="flex items-center gap-1.5">' +
                         '<span class="mono-code text-xs font-extrabold text-slate-900">' + escapeHtml(conf.codeB) + '</span>' +
+                        recTagB +
                         '<a href="' + getTabularLookupUrl(conf.codeB) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-indigo-600 hover:underline">Tabular↗</a>' +
                       '</div>' +
                       '<button type="button" data-keep-pair="' + escapeHtml(conf.codeB) + '|' + escapeHtml(conf.codeA) + '" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 cursor-pointer">Keep ' + escapeHtml(conf.codeB) + '</button>' +
@@ -1766,7 +2110,7 @@
                 (conf.allowUnrelatedException
                   ? '<label class="inline-flex items-center gap-2 text-[11px] font-semibold text-indigo-800 cursor-pointer">' +
                       '<input type="checkbox" class="unrelated-toggle-cb rounded border-slate-300 text-indigo-600" data-unrelated-pair="' + escapeHtml(conf.pairKey) + '" ' + (conf.isUnrelatedOverridden ? 'checked' : '') + ' />' +
-                      '<span>Guideline I.A.12.a Exception: Mark Unrelated (clinically unrelated conditions — bill both)</span>' +
+                      '<span>Mark Unrelated (Guideline I.A.12.a — clinically unrelated conditions, bill both)</span>' +
                     '</label>'
                   : '') +
               '</div>';
@@ -1774,7 +2118,7 @@
           }
         }
 
-        // Render Clinical & FY2027 Edits
+        // Render Clinical & DOS Lifecycle Edits
         const clinContainer = document.getElementById('clinicalEditsContainer');
         const clinList = document.getElementById('clinicalEditsCardsList');
         if (clinContainer && clinList) {
@@ -1820,16 +2164,6 @@
           }
         }
 
-        // Clean Claim Banner
-        const cleanBanner = document.getElementById('cleanClaimBanner');
-        if (cleanBanner) {
-          if (activeConflicts.length === 0 && appState.lastClinicalEdits.length === 0) {
-            cleanBanner.classList.remove('hidden');
-          } else {
-            cleanBanner.classList.add('hidden');
-          }
-        }
-
         // Clean Output Box
         const cleanOut = document.getElementById('cleanCodesOutputBox');
         if (cleanOut) {
@@ -1865,7 +2199,7 @@
             excludedEl.innerHTML = '<div class="p-4 text-xs text-slate-400 text-center">Zero codes excluded.</div>';
           } else {
             excludedEl.innerHTML = excludedCodes.map(function (code) {
-              const info = CODE_DESCRIPTION_CACHE[code] || { desc: 'Excluded by Excludes1 / FY27 / Header rule' };
+              const info = CODE_DESCRIPTION_CACHE[code] || { desc: 'Excluded by Excludes1 / DOS / Header rule' };
               return '<div class="p-2.5 px-3.5 flex items-center justify-between gap-2 bg-rose-50/30">' +
                 '<div class="min-w-0">' +
                   '<div class="flex items-center gap-1.5">' +
@@ -1874,7 +2208,7 @@
                   '</div>' +
                   '<div class="text-[11px] text-slate-500 truncate">' + escapeHtml(info.desc) + '</div>' +
                 '</div>' +
-                '<button type="button" data-restore-single="' + escapeHtml(code) + '" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[10px] font-bold transition cursor-pointer">Keep</button>' +
+                '<button type="button" data-restore-single="' + escapeHtml(code) + '" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[10px] font-bold transition cursor-pointer">Restore</button>' +
               '</div>';
             }).join('');
           }
@@ -1885,18 +2219,19 @@
         const inputEl = document.getElementById('singleCodeInput');
         const ageEl = document.getElementById('patientAgeInput');
         const sexEl = document.getElementById('patientSexSelect');
+        const dosEl = document.getElementById('dosCodeSetSelect');
         const rawText = inputEl ? inputEl.value : '';
         const parsed = parseCodesFromText(rawText);
         const ageVal = ageEl && ageEl.value !== '' ? parseInt(ageEl.value, 10) : null;
         const sexVal = sexEl ? sexEl.value : 'U';
+        appState.dosCodeSet = dosEl ? dosEl.value : 'FY2027';
 
         appState.parsedCodes = parsed;
-        const analysis = analyzeCodeArray(parsed, appState.unrelatedExceptions, { age: ageVal, sex: sexVal });
+        const analysis = analyzeCodeArray(parsed, appState.unrelatedExceptions, { age: ageVal, sex: sexVal }, appState.dosCodeSet);
         appState.lastConflicts = analysis.conflicts;
         appState.lastExcludes2 = analysis.excludes2Notices;
         appState.lastClinicalEdits = analysis.clinicalEdits;
 
-        // Render immediately without waiting for network
         refreshResultsUI();
 
         if (parsed.length > 0) {
@@ -1938,6 +2273,18 @@
             }
           });
         });
+      });
+
+      // Date-of-Service Code Set Selector Change
+      onEl('dosCodeSetSelect', 'change', function (e) {
+        appState.dosCodeSet = e.target.value || 'FY2027';
+        const hBadge = document.getElementById('headerCodeSetBadge');
+        const bLabel = document.getElementById('bulkDosLabel');
+        if (hBadge) hBadge.textContent = 'CDC ' + appState.dosCodeSet;
+        if (bLabel) bLabel.textContent = appState.dosCodeSet;
+        appState.manualOverrides = {};
+        executeSingleClaimScrub(false);
+        showToast('Switched active code set to ' + appState.dosCodeSet + '.', 'info');
       });
 
       // Delegated Clicks for Dynamic Pills, Keep/Drop Buttons & Presets
@@ -2056,7 +2403,7 @@
           return;
         }
         executeSingleClaimScrub(false);
-        showToast('Claim scrubbed against CDC FY2027 rules.', 'success');
+        showToast('Claim scrubbed against CDC ' + appState.dosCodeSet + ' rules.', 'success');
       });
 
       onEl('inlineExcludesBtn', 'click', function () {
@@ -2081,7 +2428,7 @@
         appState.manualOverrides = {};
         appState.unrelatedExceptions.clear();
         executeSingleClaimScrub(false);
-        showToast('Recommended Excludes1 & FY2027 exclusions applied.', 'success');
+        showToast('Recommended Excludes1 & ' + appState.dosCodeSet + ' exclusions applied.', 'success');
       }
 
       onEl('inlineAutoExcludeBtn', 'click', applyAllRecommendedExclusions);
@@ -2175,7 +2522,7 @@
       onEl('exportSingleCsvBtn', 'click', function () {
         if (appState.parsedCodes.length === 0) return;
         const statusMap = computeEffectiveStatusMap();
-        const rows = [['Code', 'Status', 'Description', 'Conflict_or_Edit_Notes']];
+        const rows = [['DOS_CodeSet', 'Code', 'Status', 'Description', 'Conflict_or_Edit_Notes']];
         appState.parsedCodes.forEach(function (code) {
           const info = CODE_DESCRIPTION_CACHE[code] || { desc: 'ICD-10-CM Diagnosis Code' };
           const related = appState.lastConflicts
@@ -2183,6 +2530,7 @@
             .map(function (c) { return c.title; })
             .join('; ');
           rows.push([
+            appState.dosCodeSet,
             code,
             statusMap[code] === 'include' ? 'APPROVED' : 'EXCLUDED',
             '"' + String(info.desc).replace(/"/g, '""') + '"',
@@ -2194,7 +2542,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'fedora_billing_icd10_audit.csv';
+        a.download = 'fedora_billing_icd10_' + appState.dosCodeSet.toLowerCase() + '_audit.csv';
         a.click();
         URL.revokeObjectURL(url);
         showToast('Audit CSV downloaded.', 'success');
@@ -2222,7 +2570,7 @@
         const conflictClaims = appState.bulkResults.filter(function (r) { return r.hasConflict; }).length;
         const cleanClaims = appState.bulkResults.length - conflictClaims;
         if (stats) {
-          stats.textContent = 'Total Claims: ' + appState.bulkResults.length + ' • Clean: ' + cleanClaims + ' • Conflicts/Edits Found: ' + conflictClaims;
+          stats.textContent = 'Total Claims (' + appState.dosCodeSet + '): ' + appState.bulkResults.length + ' • Clean: ' + cleanClaims + ' • Conflicts/Edits Found: ' + conflictClaims;
         }
 
         const filtered = appState.bulkResults.filter(function (r) {
@@ -2266,7 +2614,7 @@
         if (ta) {
           ta.value = [
             'CLM-2027-01 | E10.9, E11.65, I10, E78.5',
-            'CLM-2027-02 | I10, I11.9, N18.31',
+            'CLM-2027-02 | E83.42, E83.51, E55.9, I10',
             'CLM-2027-03 | E11.65, I12.9, N18.31, E78.5',
             'CLM-2027-04 | M17.11, M17.12, M54.50, M54.41',
             'CLM-2027-05 | I42.0, Z68.1, J44.9, J45.909'
@@ -2311,10 +2659,10 @@
           }
 
           const rawCodes = parseCodesFromText(codePart);
-          const analysis = analyzeCodeArray(rawCodes, new Set(), { age: null, sex: 'U' });
+          const analysis = analyzeCodeArray(rawCodes, new Set(), { age: null, sex: 'U' }, appState.dosCodeSet);
           const dropSet = new Set(analysis.conflicts.map(function (c) { return c.dropCode; }));
           rawCodes.forEach(function (c) {
-            if (FY2027_DELETED_CODES[c] || NON_BILLABLE_HEADERS.has(c)) dropSet.add(c);
+            if (isCodeInvalidForDos(c, appState.dosCodeSet)) dropSet.add(c);
           });
           const cleanCodes = rawCodes.filter(function (c) { return !dropSet.has(c); });
           const issues = [
@@ -2332,7 +2680,7 @@
         });
 
         renderBulkResultsTable();
-        showToast('Scrubbed ' + appState.bulkResults.length + ' claims.', 'success');
+        showToast('Scrubbed ' + appState.bulkResults.length + ' claims under ' + appState.dosCodeSet + '.', 'success');
       });
 
       onEl('clearBulkBtn', 'click', function () {
@@ -2356,9 +2704,10 @@
 
       onEl('downloadBulkCsvBtn', 'click', function () {
         if (appState.bulkResults.length === 0) return;
-        const rows = [['Claim_ID', 'Status', 'Original_Codes', 'Clean_Billable_Codes', 'Detected_Issues']];
+        const rows = [['DOS_CodeSet', 'Claim_ID', 'Status', 'Original_Codes', 'Clean_Billable_Codes', 'Detected_Issues']];
         appState.bulkResults.forEach(function (r) {
           rows.push([
+            appState.dosCodeSet,
             '"' + r.claimId.replace(/"/g, '""') + '"',
             r.hasConflict ? 'CONFLICT' : 'CLEAN',
             '"' + r.rawCodes.join(', ') + '"',
@@ -2370,7 +2719,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'fedora_billing_bulk_scrubbed.csv';
+        a.download = 'fedora_billing_bulk_' + appState.dosCodeSet.toLowerCase() + '_scrubbed.csv';
         a.click();
         URL.revokeObjectURL(url);
       });
