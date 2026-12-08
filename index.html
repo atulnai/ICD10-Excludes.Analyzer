@@ -117,6 +117,39 @@
 
         <!-- MODE A: DIRECT ICD-10 CODE LIST INPUT -->
         <div id="codeListInputPanel" class="p-4 space-y-3.5">
+          <!-- Optional Patient Demographics (Age & Sex Edits) + Smart Format Helper -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold text-slate-700">Patient Edits (Optional):</span>
+              <div class="flex items-center gap-1">
+                <label for="patientAgeInput" class="text-[11px] text-slate-500">Age</label>
+                <input
+                  id="patientAgeInput"
+                  type="number"
+                  min="0"
+                  max="124"
+                  placeholder="Yrs"
+                  title="Enter 0 for Newborn/Perinatal, or age in years (0-124)"
+                  class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+              <div class="flex items-center gap-1">
+                <label for="patientSexSelect" class="text-[11px] text-slate-500">Sex</label>
+                <select
+                  id="patientSexSelect"
+                  class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none cursor-pointer"
+                >
+                  <option value="U">Any / Unspec</option>
+                  <option value="F">Female (F)</option>
+                  <option value="M">Male (M)</option>
+                </select>
+              </div>
+            </div>
+            <button id="smartFormatCodesBtn" type="button" title="Insert missing decimal points and standardize uppercase formatting" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-semibold transition cursor-pointer">
+              Auto-Format Decimals
+            </button>
+          </div>
+
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="singleCodeInput" class="text-xs font-bold text-slate-800">
@@ -173,6 +206,12 @@
               <button type="button" data-preset="E10.9, E11.65, I10, I11.9, N18.31, N18.4, F32.9, F33.1, M54.50, M54.41" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer">
                 Multi-Chapter Excludes1 (10)
               </button>
+              <button type="button" data-preset="I42.0, M72.2, Z68.1, D69.1, J34.83" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
+                FY27 Deleted Codes Check
+              </button>
+              <button type="button" data-preset="Z01.419, Z12.4, R87.612, N87.0" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
+                Gyn Exam + Pap/Dysplasia
+              </button>
               <button type="button" data-preset="E10.9, E11.65" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
                 Diabetes: E10.9 + E11.65
               </button>
@@ -185,14 +224,11 @@
               <button type="button" data-preset="C50.911, D05.11" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
                 FY27 Breast C50 + D05
               </button>
-              <button type="button" data-preset="J44.9, J45.909" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
-                COPD + Unspec Asthma
+              <button type="button" data-preset="D64.9, D50.9, E78.5, E78.00" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
+                Anemia &amp; Lipids Specificity
               </button>
               <button type="button" data-preset="N18.31, N18.4" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
                 CKD: N18.31 + N18.4
-              </button>
-              <button type="button" data-preset="F32.9, F33.1" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer">
-                MDD: F32.9 + F33.1
               </button>
               <button type="button" data-preset="M17.11, M17.12" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 transition cursor-pointer">
                 Laterality: M17.11 + M17.12
@@ -200,8 +236,8 @@
               <button type="button" data-preset="G63, E11.40" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition cursor-pointer">
                 Code First: G63 + E11.40
               </button>
-              <button type="button" data-preset="S52.501, S82.001A, S82.001D" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
-                7th-Char Injury Check
+              <button type="button" data-preset="S06.00A, S52.501, S82.001A, S82.001D" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
+                7th-Char &amp; Placeholder X
               </button>
               <button type="button" data-preset="E11.65, I12.9, N18.31, E78.5" class="preset-chip px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">
                 Clean Multi-Morbidity
@@ -299,9 +335,10 @@
             <button type="button" data-rule-filter="ALL" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-white transition cursor-pointer">All Rules</button>
             <button type="button" data-rule-filter="EXCLUDES1" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition cursor-pointer">Excludes1</button>
             <button type="button" data-rule-filter="SEQUENCING" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition cursor-pointer">Code First</button>
-            <button type="button" data-rule-filter="SEVENTH_CHAR" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition cursor-pointer">7th Char</button>
+            <button type="button" data-rule-filter="SEVENTH_CHAR" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition cursor-pointer">7th Char / X</button>
             <button type="button" data-rule-filter="LATERALITY" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-violet-50 hover:text-violet-700 transition cursor-pointer">Laterality</button>
-            <button type="button" data-rule-filter="PRINCIPAL_VALID" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">Principal / Header</button>
+            <button type="button" data-rule-filter="AGE_SEX" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition cursor-pointer">Age / Sex</button>
+            <button type="button" data-rule-filter="PRINCIPAL_VALID" class="rule-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer">FY27 Deleted / Header</button>
           </div>
 
           <!-- CENTERPIECE: EXCLUDES1 CONFLICTS ("CANNOT BILL TOGETHER") -->
@@ -708,8 +745,33 @@
         'R51.9': { desc: 'Headache, unspecified', billable: true },
         'R60.0': { desc: 'Localized edema', billable: true },
         'R73.03': { desc: 'Prediabetes', billable: true },
+        'R87.612': { desc: 'High grade squamous intraepithelial lesion on cytologic smear of cervix (HGSIL)', billable: true },
+        'N87.0': { desc: 'Mild cervical dysplasia', billable: true },
+        'N87.1': { desc: 'Moderate cervical dysplasia', billable: true },
+        'Z12.4': { desc: 'Encounter for screening for malignant neoplasm of cervix', billable: true },
+        'Z12.5': { desc: 'Encounter for screening for malignant neoplasm of prostate', billable: true },
+        'N40.0': { desc: 'Benign prostatic hyperplasia without lower urinary tract symptoms', billable: true },
+        'D50.9': { desc: 'Iron deficiency anemia, unspecified', billable: true },
+        'D64.9': { desc: 'Anemia, unspecified', billable: true },
+        'E78.00': { desc: 'Pure hypercholesterolemia, unspecified', billable: true },
+        'Z68.18': { desc: 'Body mass index [BMI] 18.0-18.9, adult', billable: true },
+        'Z68.19': { desc: 'Body mass index [BMI] 19.0-19.9, adult', billable: true },
+        'I42.00': { desc: 'Dilated cardiomyopathy, unspecified', billable: true },
+        'I42.01': { desc: 'Primary dilated cardiomyopathy', billable: true },
+        'M72.21': { desc: 'Plantar fascial fibromatosis, right foot', billable: true },
+        'M72.22': { desc: 'Plantar fascial fibromatosis, left foot', billable: true },
         'S82.001A': { desc: 'Unspecified fracture of right patella, initial encounter for closed fracture', billable: true },
         'S82.001D': { desc: 'Unspecified fracture of right patella, subsequent encounter for closed fracture with routine healing', billable: true }
+      };
+
+      // FY 2027 Deleted / Invalidated Codes (Effective October 1, 2026)
+      const FY2027_DELETED_CODES = {
+        'D69.1': { replacement: 'D69.10, D69.11, D69.12, or D69.19', note: 'FY 2027 Deleted Code (Oct 1, 2026): D69.1 (Qualitative platelet defects) was deleted and expanded to specific platelet function disorder subcategories.' },
+        'I42.0': { replacement: 'I42.00, I42.01, or I42.09', note: 'FY 2027 Deleted Code (Oct 1, 2026): I42.0 (Dilated cardiomyopathy) was deleted and replaced with expanded 5th-character specificity codes.' },
+        'I42.8': { replacement: 'I42.81 or I42.89', note: 'FY 2027 Deleted Code (Oct 1, 2026): I42.8 (Other cardiomyopathies) was deleted and expanded into specific 5th-character codes.' },
+        'M72.2': { replacement: 'M72.21 (Right), M72.22 (Left), or M72.29 (Unspecified)', note: 'FY 2027 Deleted Code (Oct 1, 2026): M72.2 (Plantar fascial fibromatosis) was deleted and now requires laterality specificity.' },
+        'Z68.1': { replacement: 'Z68.18 (BMI 18.0-18.9) or Z68.19 (BMI 19.0-19.9)', note: 'FY 2027 Deleted Code (Oct 1, 2026): Z68.1 (BMI 19 or less, adult) was deleted and split into Z68.18 and Z68.19.' },
+        'J34.83': { replacement: 'J34.830 – J34.839', note: 'FY 2027 Deleted Code (Oct 1, 2026): J34.83 (Nasal valve collapse) was deleted and expanded to laterality/etiology-specific 6th-character codes.' }
       };
 
       const NON_BILLABLE_HEADERS = new Set([
@@ -1106,6 +1168,39 @@
           preferredSelector: (a, b) => (a === 'Z00.00' ? b : a)
         },
         {
+          id: 'GYN-PAP-SCREEN-EXCL1',
+          type: 'Excludes1',
+          domain: 'Preventive & Screening Encounters (Chapter 21)',
+          title: 'Routine Gyn Exam (Z01.41-) vs. Standalone Cervical Cancer Screening (Z12.4)',
+          sourcePatterns: ['Z01.411', 'Z01.419'],
+          targetPatterns: ['Z12.4'],
+          note: 'CDC Tabular Excludes1 under Z01.41: Routine gynecological examination already includes cervical Pap screening; do not report Z12.4 separately.',
+          allowUnrelatedException: false,
+          preferredSelector: (a, b) => (b === 'Z12.4' ? a : b)
+        },
+        {
+          id: 'CERVIX-CYTOLOGY-DYSPLASIA-EXCL1',
+          type: 'Excludes1',
+          domain: 'Genitourinary & Abnormal Findings (Chapters 14 & 18)',
+          title: 'Abnormal Cervical Cytology Smear (R87.61-) vs. Histologic Cervical Dysplasia (N87.-)',
+          sourcePatterns: ['R87.61-'],
+          targetPatterns: ['N87.-'],
+          note: 'CDC Tabular Excludes1 under R87.61: Once cervical dysplasia (N87.-) is histologically confirmed, cytologic smear abnormality codes (R87.61-) are excluded.',
+          allowUnrelatedException: false,
+          preferredSelector: (a, b) => (b.startsWith('N87') ? b : a)
+        },
+        {
+          id: 'ANEMIA-UNSPEC-SPECIFIC-EXCL1',
+          type: 'Excludes1',
+          domain: 'Blood & Hematologic Disorders (Chapter 3)',
+          title: 'Unspecified Anemia (D64.9) vs. Specific Iron/CKD Anemia (D50.- / D63.-)',
+          sourcePatterns: ['D64.9'],
+          targetPatterns: ['D50.-', 'D51.-', 'D52.-', 'D63.-'],
+          note: 'CDC Guideline I.B.5: Do not bill unspecified anemia (D64.9) alongside a confirmed specific anemia etiology such as iron deficiency (D50.-) or CKD anemia (D63.1).',
+          allowUnrelatedException: false,
+          preferredSelector: (a, b) => (a === 'D64.9' ? b : a)
+        },
+        {
           id: 'CH18-SYMPTOM-EXCL1',
           type: 'Excludes1',
           domain: 'Signs & Symptoms (Chapter 18)',
@@ -1191,45 +1286,33 @@
         return /\.(9|90|99|909|91|92|00|09)$/.test(code);
       }
 
-      function analyzeCodeArray(codes, unrelatedSet) {
+      function getTabularLookupUrl(code) {
+        return `https://www.icd10data.com/search?s=${encodeURIComponent(code)}`;
+      }
+
+      function analyzeCodeArray(codes, unrelatedSet, demographics) {
         const uniqueCodes = Array.from(new Set(codes));
         const conflicts = [];
         const excludes2Notices = [];
         const clinicalEdits = [];
         const seenPairKeys = new Set();
+        const demo = demographics || { age: null, sex: 'U' };
 
         // CRITERION 5: Principal / First-Listed Diagnosis Validation
         if (uniqueCodes.length > 0) {
-          const firstCode = uniqueCodes[0];
-          if (MANIFESTATION_CODE_FIRST_MAP[firstCode]) {
-            const mInfo = MANIFESTATION_CODE_FIRST_MAP[firstCode];
-            clinicalEdits.push({
-              id: `SEQ-FIRST-${firstCode}`,
-              category: 'SEQUENCING',
-              badge: 'Criterion 2 • Code First Convention',
-              title: `Manifestation Code ${firstCode} Cannot Be Listed First`,
-              codes: [firstCode],
-              note: `${mInfo.label} (${firstCode}) is a manifestation code. CDC Convention requires sequencing the underlying etiology code (${mInfo.requiredEtiologyPrefixes.join(', ')}) BEFORE ${firstCode}.`
-            });
-          }
-          for (const rule of UNACCEPTABLE_PRINCIPAL_PREFIXES) {
-            if (firstCode.startsWith(rule.prefix)) {
-              clinicalEdits.push({
-                id: `PRIN-${firstCode}`,
-                category: 'PRINCIPAL_VALID',
-                badge: 'Criterion 5 • Principal Dx Rule',
-                title: `${firstCode} Unacceptable as Principal / First-Listed Diagnosis`,
-                codes: [firstCode],
-                note: rule.reason
-              });
-              break;
-            }
-          }
-        }
-
-        // Single-Code Checks (Non-Billable Headers, Code First, Missing 7th Character)
+        // Single-Code Checks (FY2027 Deleted, Non-Billable Headers, Code First, Missing 7th Char / Placeholder X, Age/Sex Edits)
         uniqueCodes.forEach((code, idx) => {
-          if (NON_BILLABLE_HEADERS.has(code) || code.length === 3) {
+          if (FY2027_DELETED_CODES[code]) {
+            const delInfo = FY2027_DELETED_CODES[code];
+            clinicalEdits.push({
+              id: `FY27-DEL-${code}`,
+              category: 'PRINCIPAL_VALID',
+              badge: 'Criterion 5 • FY2027 Deleted Code',
+              title: `${code} Deleted in FY 2027 (Effective Oct 1, 2026) — Use ${delInfo.replacement}`,
+              codes: [code],
+              note: delInfo.note
+            });
+          } else if (NON_BILLABLE_HEADERS.has(code) || code.length === 3) {
             clinicalEdits.push({
               id: `HDR-${code}`,
               category: 'PRINCIPAL_VALID',
@@ -1260,11 +1343,75 @@
             clinicalEdits.push({
               id: `7TH-MISS-${code}`,
               category: 'SEVENTH_CHAR',
-              badge: 'Criterion 3 • 7th Character Required',
-              title: `Missing 7th Character (A / D / S) on ${code}`,
+              badge: 'Criterion 3 • 7th Character / Placeholder X',
+              title: `Missing 7th Character or Placeholder 'X' Padding on ${code}`,
               codes: [code],
-              note: `Category ${code.slice(0, 3)} requires a 7th character (A = initial encounter, D = subsequent encounter, S = sequela) with placeholder 'X' padding if needed.`
+              note: `Category ${code.slice(0, 3)} requires 7 valid characters (8 total with decimal) ending in encounter phase A, D, or S—using placeholder 'X' for empty 5th/6th positions (e.g., S06.0X0A).`
             });
+          }
+
+          // CMS Age & Sex Conflict Edits (Matching ICD10Rules Age/Sex Edit Engine)
+          if (demo.sex === 'M' && (/^(O[0-9][0-9A-Z]|Z33|Z34|Z37|Z3A|N7[0-9]|N8[0-9]|N9[0-8]|C5[1-8]|Z01\.4|Z12\.4)/.test(code))) {
+            clinicalEdits.push({
+              id: `SEX-M-${code}`,
+              category: 'AGE_SEX',
+              badge: 'CMS Sex Edit • Female-Only Code',
+              title: `${code} Is Restricted to Female Patients (Patient Sex: Male)`,
+              codes: [code],
+              note: `CMS MCE / Outpatient Sex Edit: Diagnosis ${code} applies exclusively to female anatomy/obstetrics and will reject on a Male patient claim.`
+            });
+          }
+          if (demo.sex === 'F' && (/^(N4[0-9]|N5[0-3]|C6[0-3]|Z12\.5)/.test(code))) {
+            clinicalEdits.push({
+              id: `SEX-F-${code}`,
+              category: 'AGE_SEX',
+              badge: 'CMS Sex Edit • Male-Only Code',
+              title: `${code} Is Restricted to Male Patients (Patient Sex: Female)`,
+              codes: [code],
+              note: `CMS MCE / Outpatient Sex Edit: Diagnosis ${code} applies exclusively to male anatomy and will reject on a Female patient claim.`
+            });
+          }
+          if (demo.age !== null && !Number.isNaN(demo.age)) {
+            if (/^P[0-9]{2}/.test(code) && demo.age > 0) {
+              clinicalEdits.push({
+                id: `AGE-PERI-${code}`,
+                category: 'AGE_SEX',
+                badge: 'CMS Age Edit • Perinatal / Newborn Only',
+                title: `${code} Is Restricted to Newborns/Perinatal Period (Entered Age: ${demo.age} yrs)`,
+                codes: [code],
+                note: `CDC Guideline I.C.16: Chapter 16 perinatal codes (P00–P96) are strictly for newborn records (Age 0).`
+              });
+            }
+            if (/^Z00\.1/.test(code) && demo.age >= 18) {
+              clinicalEdits.push({
+                id: `AGE-PED-${code}`,
+                category: 'AGE_SEX',
+                badge: 'CMS Age Edit • Pediatric Code',
+                title: `${code} Is a Pediatric Child Health Exam Code (Entered Age: ${demo.age} yrs)`,
+                codes: [code],
+                note: `Use adult general medical examination codes (Z00.00 / Z00.01) for patients aged 18 and older.`
+              });
+            }
+            if (/^Z68\.[1234]/.test(code) && demo.age < 20) {
+              clinicalEdits.push({
+                id: `AGE-BMI-${code}`,
+                category: 'AGE_SEX',
+                badge: 'CMS Age Edit • Adult BMI Code',
+                title: `${code} Is an Adult BMI Code (Entered Age: ${demo.age} yrs)`,
+                codes: [code],
+                note: `CDC Tabular Note under Z68: Adult BMI codes (Z68.1–Z68.4) apply to ages 20+; use pediatric BMI percentile codes (Z68.5-) for ages 2–19.`
+              });
+            }
+            if (/^(O[0-9][0-9A-Z]|Z34)/.test(code) && (demo.age < 12 || demo.age > 55)) {
+              clinicalEdits.push({
+                id: `AGE-MAT-${code}`,
+                category: 'AGE_SEX',
+                badge: 'CMS Age Edit • Maternity Age Bounds',
+                title: `${code} Outside Standard Maternity Age Range (12–55 yrs; Entered: ${demo.age})`,
+                codes: [code],
+                note: `CMS MCE Maternity Age Edit: Obstetric codes (O00–O9A, Z34.-) trigger payer age edits outside ages 12–55.`
+              });
+            }
           }
         });
 
@@ -1434,9 +1581,9 @@
           }
         });
 
-        // Auto-drop non-billable headers
+        // Auto-drop non-billable headers & FY2027 deleted codes
         appState.parsedCodes.forEach(code => {
-          if (NON_BILLABLE_HEADERS.has(code) || code.length === 3) {
+          if (NON_BILLABLE_HEADERS.has(code) || FY2027_DELETED_CODES[code] || code.length === 3) {
             map[code] = 'exclude';
           }
         });
@@ -1530,7 +1677,7 @@
 
         const rf = appState.activeRuleFilter || 'ALL';
         const showExcl1 = rf === 'ALL' || rf === 'EXCLUDES1';
-        const showClin = rf === 'ALL' || ['SEQUENCING', 'SEVENTH_CHAR', 'LATERALITY', 'PRINCIPAL_VALID'].includes(rf);
+        const showClin = rf === 'ALL' || ['SEQUENCING', 'SEVENTH_CHAR', 'LATERALITY', 'AGE_SEX', 'PRINCIPAL_VALID'].includes(rf);
         const showExcl2 = rf === 'ALL';
 
         // Render Excludes1 Conflicts
@@ -1558,7 +1705,10 @@
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div class="p-2.5 rounded-xl border ${statusMap[conf.codeA] === 'include' ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="mono-code text-xs font-extrabold text-slate-900">${escapeHtml(conf.codeA)}</span>
+                        <div class="flex items-center gap-1.5">
+                          <span class="mono-code text-xs font-extrabold text-slate-900">${escapeHtml(conf.codeA)}</span>
+                          <a href="${getTabularLookupUrl(conf.codeA)}" target="_blank" rel="noopener noreferrer" title="Verify official tabular notes for ${escapeHtml(conf.codeA)}" class="text-[10px] font-semibold text-indigo-600 hover:underline">Tabular↗</a>
+                        </div>
                         <button type="button" data-keep-pair="${escapeHtml(conf.codeA)}|${escapeHtml(conf.codeB)}" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 cursor-pointer">
                           Keep ${escapeHtml(conf.codeA)}
                         </button>
@@ -1568,7 +1718,10 @@
 
                     <div class="p-2.5 rounded-xl border ${statusMap[conf.codeB] === 'include' ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="mono-code text-xs font-extrabold text-slate-900">${escapeHtml(conf.codeB)}</span>
+                        <div class="flex items-center gap-1.5">
+                          <span class="mono-code text-xs font-extrabold text-slate-900">${escapeHtml(conf.codeB)}</span>
+                          <a href="${getTabularLookupUrl(conf.codeB)}" target="_blank" rel="noopener noreferrer" title="Verify official tabular notes for ${escapeHtml(conf.codeB)}" class="text-[10px] font-semibold text-indigo-600 hover:underline">Tabular↗</a>
+                        </div>
                         <button type="button" data-keep-pair="${escapeHtml(conf.codeB)}|${escapeHtml(conf.codeA)}" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 cursor-pointer">
                           Keep ${escapeHtml(conf.codeB)}
                         </button>
@@ -1690,7 +1843,10 @@
               return `
                 <div class="p-2.5 px-3.5 flex items-center justify-between gap-2 hover:bg-slate-50">
                   <div class="min-w-0">
-                    <div class="mono-code text-xs font-bold text-emerald-900">${escapeHtml(code)}</div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="mono-code text-xs font-bold text-emerald-900">${escapeHtml(code)}</span>
+                      <a href="${getTabularLookupUrl(code)}" target="_blank" rel="noopener noreferrer" title="Open official tabular details" class="text-[10px] font-medium text-indigo-600 hover:underline">Tabular↗</a>
+                    </div>
                     <div class="text-[11px] text-slate-500 truncate">${escapeHtml(info.desc)}</div>
                   </div>
                   <button type="button" data-drop-single="${escapeHtml(code)}" class="shrink-0 px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 text-[10px] font-bold transition cursor-pointer">
@@ -1742,11 +1898,15 @@
 
       async function executeSingleClaimScrub(scrollToConflicts) {
         const inputEl = document.getElementById('singleCodeInput');
+        const ageEl = document.getElementById('patientAgeInput');
+        const sexEl = document.getElementById('patientSexSelect');
         const rawText = inputEl ? inputEl.value : '';
         const parsed = parseCodesFromText(rawText);
+        const ageVal = ageEl && ageEl.value !== '' ? parseInt(ageEl.value, 10) : null;
+        const sexVal = sexEl ? sexEl.value : 'U';
 
         appState.parsedCodes = parsed;
-        const analysis = analyzeCodeArray(parsed, appState.unrelatedExceptions);
+        const analysis = analyzeCodeArray(parsed, appState.unrelatedExceptions, { age: ageVal, sex: sexVal });
         appState.lastConflicts = analysis.conflicts;
         appState.lastExcludes2 = analysis.excludes2Notices;
         appState.lastClinicalEdits = analysis.clinicalEdits;
@@ -1795,27 +1955,7 @@
       // Input Mode Switcher (Code List vs Clinical Note)
       onEl('modeListBtn', 'click', () => {
         const listBtn = document.getElementById('modeListBtn');
-        const noteBtn = document.getElementById('modeNoteBtn');
-        const listPanel = document.getElementById('codeListInputPanel');
-        const notePanel = document.getElementById('clinicalNoteInputPanel');
-        if (listBtn) listBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
-        if (noteBtn) noteBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        if (listPanel) listPanel.classList.remove('hidden');
-        if (notePanel) notePanel.classList.add('hidden');
-      });
-
-      onEl('modeNoteBtn', 'click', () => {
-        const listBtn = document.getElementById('modeListBtn');
-        const noteBtn = document.getElementById('modeNoteBtn');
-        const listPanel = document.getElementById('codeListInputPanel');
-        const notePanel = document.getElementById('clinicalNoteInputPanel');
-        if (noteBtn) noteBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
-        if (listBtn) listBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer';
-        if (notePanel) notePanel.classList.remove('hidden');
-        if (listPanel) listPanel.classList.add('hidden');
-      });
-
-      // Real-time typing + Inline Buttons beside Diagnosis Codes
+      // Real-time typing + Demographics + Inline Buttons beside Diagnosis Codes
       let typingTimer = null;
       onEl('singleCodeInput', 'input', () => {
         clearTimeout(typingTimer);
@@ -1823,6 +1963,26 @@
           appState.manualOverrides = {};
           executeSingleClaimScrub(false);
         }, 180);
+      });
+
+      onEl('patientAgeInput', 'input', () => executeSingleClaimScrub(false));
+      onEl('patientSexSelect', 'change', () => executeSingleClaimScrub(false));
+
+      onEl('smartFormatCodesBtn', 'click', () => {
+        const inp = document.getElementById('singleCodeInput');
+        if (!inp || !inp.value.trim()) {
+          showToast('Paste unformatted codes (e.g., E1165, I119) first.', 'warning');
+          return;
+        }
+        const formatted = parseCodesFromText(inp.value);
+        if (formatted.length === 0) {
+          showToast('No valid ICD-10-CM patterns detected to format.', 'warning');
+          return;
+        }
+        inp.value = formatted.join(', ');
+        appState.manualOverrides = {};
+        executeSingleClaimScrub(false);
+        showToast(`Formatted ${formatted.length} codes with standard decimal placement.`, 'success');
       });
 
       onEl('inlineScrubBtn', 'click', () => {
@@ -1860,7 +2020,11 @@
 
       onEl('clearSingleBtn', 'click', () => {
         const inp = document.getElementById('singleCodeInput');
+        const ageEl = document.getElementById('patientAgeInput');
+        const sexEl = document.getElementById('patientSexSelect');
         if (inp) inp.value = '';
+        if (ageEl) ageEl.value = '';
+        if (sexEl) sexEl.value = 'U';
         appState.parsedCodes = [];
         appState.manualOverrides = {};
         appState.unrelatedExceptions.clear();
@@ -1868,7 +2032,7 @@
         appState.lastExcludes2 = [];
         appState.lastClinicalEdits = [];
         refreshResultsUI();
-        showToast('Diagnosis codes cleared.', 'info');
+        showToast('Diagnosis codes and patient edits cleared.', 'info');
       });
 
       // Clinical Note Extractor
@@ -2104,10 +2268,10 @@
           }
 
           const rawCodes = parseCodesFromText(codePart);
-          const analysis = analyzeCodeArray(rawCodes, new Set());
+          const analysis = analyzeCodeArray(rawCodes, new Set(), { age: null, sex: 'U' });
           const dropSet = new Set(analysis.conflicts.map(c => c.dropCode));
           rawCodes.forEach(c => {
-            if (NON_BILLABLE_HEADERS.has(c) || c.length === 3) dropSet.add(c);
+            if (NON_BILLABLE_HEADERS.has(c) || FY2027_DELETED_CODES[c] || c.length === 3) dropSet.add(c);
           });
           const cleanCodes = rawCodes.filter(c => !dropSet.has(c));
           const issues = [
